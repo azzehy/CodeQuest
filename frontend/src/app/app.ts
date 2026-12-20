@@ -1,24 +1,21 @@
 import { Component, inject } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { catchError, map, of } from 'rxjs';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { AuthService } from './auth/auth.service';
 
 @Component({
   selector: 'app-root',
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.scss',
 })
 export class App {
-  private readonly http = inject(HttpClient);
+  protected readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
 
   protected readonly title = 'CodeQuest';
 
-  /** M0 smoke check: proves the frontend can reach the backend through the proxy. */
-  protected readonly apiStatus = toSignal(
-    this.http.get<{ status: string }>('/api/ping').pipe(
-      map((r) => r.status),
-      catchError(() => of('unreachable')),
-    ),
-    { initialValue: 'checking...' },
-  );
+  protected logout(): void {
+    const done = () => void this.router.navigate(['/login']);
+    this.auth.logout().subscribe({ next: done, error: done });
+  }
 }

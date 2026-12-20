@@ -1,0 +1,24 @@
+form {
+  display: grid;
+  gap: 1rem;
+  max-width: 22rem;
+}
+
+label {
+  display: grid;
+  gap: 0.25rem;
+}
+
+input {
+  padding: 0.5rem;
+  font: inherit;
+}
+
+small {
+  color: #666;
+}
+
+.error {
+  color: #b00020;
+  margin: 0;
+}

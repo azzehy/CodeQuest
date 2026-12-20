@@ -1,29 +1,34 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { App } from './app';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     }).compileComponents();
   });
 
-  it('should render the title', async () => {
+  it('shows sign in and register links when logged out', async () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
-    const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('h1')?.textContent).toContain('CodeQuest');
+    const text = (fixture.nativeElement as HTMLElement).textContent;
+    expect(text).toContain('CodeQuest');
+    expect(text).toContain('Sign in');
+    expect(text).toContain('Register');
+    expect(text).not.toContain('Sign out');
   });
 
-  it('should show the API status returned by /api/ping', async () => {
+  it('shows profile and sign out when a refresh token exists', async () => {
+    localStorage.setItem('cq.refresh', 'r');
     const fixture = TestBed.createComponent(App);
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/ping').flush({ status: 'ok' });
     await fixture.whenStable();
-    fixture.detectChanges();
-    expect((fixture.nativeElement as HTMLElement).textContent).toContain('ok');
+    const text = (fixture.nativeElement as HTMLElement).textContent;
+    expect(text).toContain('Sign out');
+    expect(text).not.toContain('Register');
   });
 });
