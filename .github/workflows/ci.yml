@@ -42,5 +42,7 @@ jobs:
     needs: [backend, frontend]
     steps:
       - uses: actions/checkout@v4
+      - name: Create env file from the example (build only, nothing is run)
+        run: cp .env.example .env
       - name: Build images
         run: docker compose build
