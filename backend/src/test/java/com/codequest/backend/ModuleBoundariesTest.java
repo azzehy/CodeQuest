@@ -14,4 +14,10 @@ class ModuleBoundariesTest {
 	static final ArchRule modulesAreFreeOfCycles = SlicesRuleDefinition.slices()
 			.matching("com.codequest.backend.(*)..")
 			.should().beFreeOfCycles();
+
+	/** The player module is the base of the domain and must not depend on auth. */
+	@ArchTest
+	static final ArchRule playerDoesNotDependOnAuth = com.tngtech.archunit.lang.syntax.ArchRuleDefinition.noClasses()
+			.that().resideInAPackage("com.codequest.backend.player..")
+			.should().dependOnClassesThat().resideInAPackage("com.codequest.backend.auth..");
 }

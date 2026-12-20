@@ -10,15 +10,16 @@ Daily programming-challenge game. See [idea.md](idea.md) for the concept and
 
 ## Run everything
 ```
+cp .env.example .env   # PowerShell: Copy-Item .env.example .env
 docker compose up --build
 ```
 Frontend http://localhost:4200, API http://localhost:8081 (host port 8081 to avoid clashing with Jenkins on 8080; set `BACKEND_PORT` to change), Swagger UI http://localhost:8081/swagger-ui.html, health http://localhost:8081/actuator/health.
 
 ## Develop
-Backend (needs Java 21 and Docker for tests):
+Backend (needs Java 21 and Docker for tests). `JWT_SECRET` must be set (32+ characters):
 ```
 docker compose up -d db
-cd backend && ./mvnw spring-boot:run
+cd backend && JWT_SECRET=<32+ chars> ./mvnw spring-boot:run
 ./mvnw verify
 ```
 Frontend (needs Node 22+):
@@ -27,3 +28,14 @@ cd frontend && npm ci && npm start
 npm test -- --no-watch
 ```
 `npm start` proxies `/api` to `localhost:8080`.
+
+## Auth API (M1)
+| Method | Path | Notes |
+| --- | --- | --- |
+| POST | `/api/auth/register` | `{username, email, password}` returns tokens (201) |
+| POST | `/api/auth/login` | `{login, password}`; `login` is username or email |
+| POST | `/api/auth/refresh` | `{refreshToken}`; single use, rotates; reuse revokes all sessions |
+| POST | `/api/auth/logout` | `{refreshToken}`; idempotent |
+| GET | `/api/me` | Bearer access token; returns the profile |
+
+Access tokens are 15-minute HS256 JWTs; refresh tokens last 30 days and only their SHA-256 hash is stored.
