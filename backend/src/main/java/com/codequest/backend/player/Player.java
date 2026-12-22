@@ -45,6 +45,10 @@ public class Player {
 		this.createdAt = Instant.now();
 	}
 
+	void promoteToAdmin() {
+		this.role = Role.ADMIN;
+	}
+
 	public UUID getId() {
 		return id;
 	}

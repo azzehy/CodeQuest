@@ -24,13 +24,13 @@ Order: M0 -> M1 -> M2 -> M3 -> M4 -> M5 -> M6 (about 6-8 weeks part-time)
 **Done when:** register, log in and see a protected profile page. Tests cover duplicate usernames and bad credentials.
 
 ## M2: Challenge model and admin content (about 1-1.5 weeks)
-- [ ] `challenge` table: normal columns for `category`, `difficulty`, `type`, `status` (DRAFT/REVIEWED/PUBLISHED/RETIRED), `author_id`, `created_at`; type-specific content in `jsonb`
-- [ ] Content JSON schemas for `MULTIPLE_CHOICE` and `CODE_OUTPUT` (snippet, language, language version, options, correct answer, explanation)
-- [ ] `ChallengeValidator` interface and registry keyed by type
-- [ ] `MultipleChoiceValidator` and `CodeOutputValidator` (normalized string match)
-- [ ] Admin CRUD and status-transition endpoints; reviewer must differ from author
-- [ ] Angular admin UI with challenge form and syntax-highlighted preview
-- [ ] Seed 30 verified challenges (grow towards 100)
+- [x] `challenge` table: normal columns for `category`, `difficulty`, `type`, `status` (DRAFT/REVIEWED/PUBLISHED/RETIRED), `author_id`, `created_at`; type-specific content in `jsonb`
+- [x] Content JSON schemas for `MULTIPLE_CHOICE` and `CODE_OUTPUT` (snippet, language, language version, options, correct answer, explanation)
+- [x] `ChallengeValidator` interface and registry keyed by type
+- [x] `MultipleChoiceValidator` and `CodeOutputValidator` (normalized string match)
+- [x] Admin CRUD and status-transition endpoints; reviewer must differ from author
+- [x] Angular admin UI with challenge form and syntax-highlighted preview
+- [x] Seed 30 verified challenges (grow towards 100)
 
 **Done when:** an admin can author, review and publish a challenge. Validator unit tests cover whitespace and case edge cases.
 

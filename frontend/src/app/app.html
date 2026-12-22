@@ -2,6 +2,9 @@
   <a routerLink="/" class="brand">{{ title }}</a>
   <nav>
     @if (auth.isLoggedIn()) {
+      @if (auth.isAdmin()) {
+        <a routerLink="/admin/challenges">Challenges</a>
+      }
       <a routerLink="/profile">Profile</a>
       <button type="button" (click)="logout()">Sign out</button>
     } @else {
