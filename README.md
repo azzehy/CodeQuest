@@ -53,3 +53,20 @@ Access tokens are 15-minute HS256 JWTs; refresh tokens last 30 days and only the
 - Time limits: 90 s easy, 120 s medium, 180 s hard, plus a 2 s latency allowance (`app.daily.*`). A late or missing answer is recorded as a timeout.
 - One attempt per player per day is enforced by database constraints, so simultaneous requests cannot record two answers.
 - The seed set now holds 100 challenges (47 code output, 53 multiple choice).
+
+## Scoring, XP and streaks (M4)
+
+Everything is computed on the server from its own clock; the answer request carries only the answer.
+
+- **Points** (correct answers only): base 100 / 200 / 300 for easy / medium / hard, plus a speed bonus of up to 50% of
+  the base that shrinks linearly to 0 at the time limit. Wrong answers and timeouts earn 0.
+- **XP and level:** XP is the sum of points. Level `n` starts at `100 * (n - 1)^2` XP (100, 400, 900, ...).
+- **Streak:** counts consecutive UTC days on which you submitted an answer in time (right or wrong). A timeout does not
+  extend it. It stays alive through the end of the next UTC day, then shows as 0 until you play again. The best streak
+  is kept separately.
+- `GET /api/me/stats` returns `xp, level, xpIntoLevel, xpForNextLevel, currentStreak, longestStreak, played, correct`.
+- Progress is updated in the same transaction as the stored answer, under a row lock, so a double submit or a
+  concurrent request can never credit an attempt twice.
+- The pure rules live in `scoring/ScoringService` and are covered by table-driven tests. The Angular app has a
+  `/dashboard` page with level, XP bar, streaks and accuracy.
+

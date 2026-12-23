@@ -1,9 +1,12 @@
 package com.codequest.backend.player;
 
+import java.time.Clock;
+import java.time.LocalDate;
 import java.util.Locale;
 import java.util.Optional;
 import java.util.UUID;
 
+import com.codequest.backend.scoring.ScoringService;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -16,11 +19,37 @@ public class PlayerService {
 	private final PlayerRepository players;
 	private final PlayerProgressRepository progress;
 	private final PasswordEncoder passwordEncoder;
+	private final Clock clock;
 
-	PlayerService(PlayerRepository players, PlayerProgressRepository progress, PasswordEncoder passwordEncoder) {
+	PlayerService(PlayerRepository players, PlayerProgressRepository progress, PasswordEncoder passwordEncoder,
+			Clock clock) {
 		this.players = players;
 		this.progress = progress;
 		this.passwordEncoder = passwordEncoder;
+		this.clock = clock;
+	}
+
+	/**
+	 * Adds a finished attempt to the player's XP, level and streak. Call it in the same transaction that stores
+	 * the answer, so progress can never disagree with the answers on record.
+	 */
+	@Transactional
+	public void recordAttempt(UUID playerId, AttemptResult attempt) {
+		progress.findForUpdate(playerId)
+				.orElseThrow(() -> new PlayerNotFoundException("Player progress not found"))
+				.apply(attempt);
+	}
+
+	@Transactional(readOnly = true)
+	public PlayerStats stats(UUID playerId) {
+		PlayerProgress pr = progress.findById(playerId)
+				.orElseThrow(() -> new PlayerNotFoundException("Player progress not found"));
+		int floor = ScoringService.xpForLevel(pr.getLevel());
+		int next = ScoringService.xpForLevel(pr.getLevel() + 1);
+		LocalDate today = LocalDate.now(clock);
+		return new PlayerStats(pr.getXp(), pr.getLevel(), pr.getXp() - floor, next - floor,
+				ScoringService.activeStreak(pr.getCurrentStreak(), pr.getLastStreakDate(), today),
+				pr.getLongestStreak(), pr.getPlayedCount(), pr.getCorrectCount());
 	}
 
 	@Transactional
@@ -93,9 +122,10 @@ public class PlayerService {
 		return toProfile(player, playerProgress);
 	}
 
-	private static PlayerProfile toProfile(Player p, PlayerProgress pr) {
+	private PlayerProfile toProfile(Player p, PlayerProgress pr) {
+		int streak = ScoringService.activeStreak(pr.getCurrentStreak(), pr.getLastStreakDate(), LocalDate.now(clock));
 		return new PlayerProfile(p.getId(), p.getUsername(), p.getEmail(), p.getRole(), p.getCreatedAt(),
-				pr.getXp(), pr.getLevel(), pr.getCurrentStreak());
+				pr.getXp(), pr.getLevel(), streak);
 	}
 
 	/** A valid BCrypt hash of a throwaway string, used to equalise timing for unknown logins. */

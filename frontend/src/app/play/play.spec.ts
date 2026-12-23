@@ -1,6 +1,7 @@
 import { TestBed, ComponentFixture } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { provideRouter } from '@angular/router';
 import { DailyView } from './daily.api';
 import { Play } from './play';
 
@@ -58,7 +59,7 @@ describe('Play', () => {
   beforeEach(() => {
     TestBed.configureTestingModule({
       imports: [Play],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
     });
     http = TestBed.inject(HttpTestingController);
   });
@@ -128,6 +129,17 @@ describe('Play', () => {
     const req = http.expectOne('/api/daily/answer');
     expect(req.request.body).toEqual({ answer: '1' });
     req.flush({ ...base, state: 'COMPLETED', result: { correct: true, timedOut: false, points: 0, submittedAnswer: '1', correctAnswer: '1', explanation: 'ok' } });
+  });
+
+  it('shows the XP earned on the result screen', () => {
+    open({ ...mcDone(true, '1'), result: { ...mcDone(true, '1').result!, points: 150 } });
+    expect(text()).toContain('+150 XP');
+    expect(text()).toContain('See your progress');
+  });
+
+  it('says no XP was earned for a wrong answer', () => {
+    open(mcDone(false, '0'));
+    expect(text()).toContain('No XP this time');
   });
 
   it('counts down and asks the server for the outcome when time runs out', () => {

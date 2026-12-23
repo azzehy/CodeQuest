@@ -20,4 +20,9 @@ class MeController {
 	PlayerProfile me(@AuthenticationPrincipal Jwt jwt) {
 		return players.profile(UUID.fromString(jwt.getSubject()));
 	}
+
+	@GetMapping("/api/me/stats")
+	PlayerStats stats(@AuthenticationPrincipal Jwt jwt) {
+		return players.stats(UUID.fromString(jwt.getSubject()));
+	}
 }

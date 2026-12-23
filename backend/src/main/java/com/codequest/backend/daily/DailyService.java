@@ -11,11 +11,15 @@ import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 
 import com.codequest.backend.challenge.ChallengeService;
+import com.codequest.backend.challenge.Difficulty;
 import com.codequest.backend.challenge.ChallengeStateException;
 import com.codequest.backend.challenge.ChallengeStatus;
 import com.codequest.backend.challenge.ChallengeSummary;
 import com.codequest.backend.challenge.PlayerChallenge;
 import com.codequest.backend.challenge.ValidationResult;
+import com.codequest.backend.player.AttemptResult;
+import com.codequest.backend.player.PlayerService;
+import com.codequest.backend.scoring.ScoringService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -27,12 +31,15 @@ public class DailyService {
 	private final ChallengeService challenges;
 	private final DailyProperties props;
 	private final Clock clock;
+	private final PlayerService players;
 
-	DailyService(DailyRepository repo, ChallengeService challenges, DailyProperties props, Clock clock) {
+	DailyService(DailyRepository repo, ChallengeService challenges, DailyProperties props, Clock clock,
+			PlayerService players) {
 		this.repo = repo;
 		this.challenges = challenges;
 		this.props = props;
 		this.clock = clock;
+		this.players = players;
 	}
 
 	// ---- player flow ----
@@ -79,10 +86,16 @@ public class DailyService {
 		ValidationResult checked = challenges.check(session.challengeId(), timedOut ? "" : submitted);
 		boolean correct = !timedOut && checked.correct();
 
-		if (!repo.insertAnswer(session.id(), timedOut ? null : submitted, correct, timedOut, 0, now)) {
+		DailyRepository.EventRow event = repo.findEventById(session.eventId()).orElseThrow();
+		Difficulty difficulty = challenges.summary(session.challengeId()).difficulty();
+		// Points come only from the server's own timestamps and the stored answer, never from the request.
+		int points = ScoringService.score(difficulty, correct, Duration.between(session.startedAt(), now),
+				props.limitFor(difficulty)).total();
+
+		if (!repo.insertAnswer(session.id(), timedOut ? null : submitted, correct, timedOut, points, now)) {
 			throw new DailyStateException("You have already answered today's challenge");
 		}
-		DailyRepository.EventRow event = repo.findEventById(session.eventId()).orElseThrow();
+		players.recordAttempt(playerId, new AttemptResult(event.date(), points, correct, !timedOut));
 		return view(playerId, event);
 	}
 
@@ -169,7 +182,9 @@ public class DailyService {
 
 		if (answer.isEmpty() && now.isAfter(s.expiresAt().plus(props.grace()))) {
 			// The clock ran out with no answer: record that, so the attempt is over and cannot be retried.
-			repo.insertAnswer(s.id(), null, false, true, 0, now);
+			if (repo.insertAnswer(s.id(), null, false, true, 0, now)) {
+				players.recordAttempt(playerId, new AttemptResult(event.date(), 0, false, false));
+			}
 			answer = repo.findAnswer(s.id());
 		}
 

@@ -46,10 +46,10 @@ Order: M0 -> M1 -> M2 -> M3 -> M4 -> M5 -> M6 (about 6-8 weeks part-time)
 **Done when:** a player plays the daily challenge once, cannot replay it, and cannot read the answer from the network response. Integration tests cover both.
 
 ## M4: Scoring, XP and streaks (about 4-5 days)
-- [ ] `ScoringService` as pure functions: base points by difficulty, optional speed bonus from server timestamps
-- [ ] Update XP, level and `current_streak` in the same transaction as the answer; streak breaks when a UTC day is missed
-- [ ] `GET /me/stats`
-- [ ] Angular dashboard shows XP, level, streak
+- [x] `ScoringService` as pure functions: base points by difficulty, optional speed bonus from server timestamps
+- [x] Update XP, level and `current_streak` in the same transaction as the answer; streak breaks when a UTC day is missed
+- [x] `GET /me/stats`
+- [x] Angular dashboard shows XP, level, streak
 
 **Done when:** table-driven tests cover streak edge cases around midnight UTC, and the client can never supply a score.
 
