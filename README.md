@@ -39,3 +39,10 @@ npm test -- --no-watch
 | GET | `/api/me` | Bearer access token; returns the profile |
 
 Access tokens are 15-minute HS256 JWTs; refresh tokens last 30 days and only their SHA-256 hash is stored.
+
+## Challenges and admin (M2)
+- 30 verified starter challenges load on first start from `backend/src/main/resources/seed/challenges.json` (idempotent, keyed by `key`).
+- Regenerate that file with `python scripts/build_seed.py`. The expected output of every code-output challenge is produced by really running the snippet (needs Python, Node.js and a JDK).
+- Set `ADMIN_USERNAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` to create the first admin. Then sign in and open **Challenges** in the nav.
+- Workflow: DRAFT -> REVIEWED -> PUBLISHED -> RETIRED. The reviewer must differ from the author; `ALLOW_SELF_REVIEW=true` relaxes this for solo local use only.
+- Admin API (ADMIN role): `GET/POST /api/admin/challenges`, `GET/PUT/DELETE /api/admin/challenges/{id}`, `POST .../{id}/review|send-back|publish|retire|check`.
