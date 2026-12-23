@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, effect, inject } from '@angular/core';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { AuthService } from './auth/auth.service';
 
@@ -13,6 +13,15 @@ export class App {
   private readonly router = inject(Router);
 
   protected readonly title = 'CodeQuest';
+
+  constructor() {
+    // Load the profile once signed in so the nav can show admin links; the server still enforces roles.
+    effect(() => {
+      if (this.auth.isLoggedIn() && !this.auth.profile()) {
+        this.auth.loadProfile().subscribe({ error: () => undefined });
+      }
+    });
+  }
 
   protected logout(): void {
     const done = () => void this.router.navigate(['/login']);

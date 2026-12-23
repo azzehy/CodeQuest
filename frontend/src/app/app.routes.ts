@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard } from './auth/auth.guard';
+import { adminGuard, authGuard, guestGuard } from './auth/auth.guard';
+import { ChallengeForm } from './admin/challenge-form';
+import { ChallengeList } from './admin/challenge-list';
 import { Login } from './pages/login';
 import { Profile } from './pages/profile';
 import { Register } from './pages/register';
@@ -8,6 +10,9 @@ export const routes: Routes = [
   { path: 'login', component: Login, canActivate: [guestGuard] },
   { path: 'register', component: Register, canActivate: [guestGuard] },
   { path: 'profile', component: Profile, canActivate: [authGuard] },
+  { path: 'admin/challenges', component: ChallengeList, canActivate: [adminGuard] },
+  { path: 'admin/challenges/new', component: ChallengeForm, canActivate: [adminGuard] },
+  { path: 'admin/challenges/:id', component: ChallengeForm, canActivate: [adminGuard] },
   { path: '', pathMatch: 'full', redirectTo: 'profile' },
   { path: '**', redirectTo: 'profile' },
 ];

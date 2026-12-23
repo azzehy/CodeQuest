@@ -1,0 +1,114 @@
+<div class="head">
+  <h2>{{ isNew() ? 'New challenge' : 'Edit challenge' }}</h2>
+  <a routerLink="/admin/challenges">Back to list</a>
+</div>
+
+@if (!isNew()) {
+  <p>
+    Status: <span class="badge" [class]="status().toLowerCase()">{{ status() }}</span>
+    @if (!editable()) { <small>(read-only: published or retired challenges cannot be edited)</small> }
+  </p>
+}
+
+@if (message()) { <p class="ok" role="status">{{ message() }}</p> }
+@if (error()) {
+  <div class="error" role="alert">
+    <p>{{ error() }}</p>
+    @if (problems().length) {
+      <ul>@for (p of problems(); track p) { <li>{{ p }}</li> }</ul>
+    }
+  </div>
+}
+
+<form [formGroup]="form" (ngSubmit)="save()" class="form">
+  <label>Title <input formControlName="title" /></label>
+  <label>Category <input formControlName="category" placeholder="e.g. git, python, docker" /></label>
+  <label>Difficulty
+    <select formControlName="difficulty">
+      <option value="EASY">Easy</option>
+      <option value="MEDIUM">Medium</option>
+      <option value="HARD">Hard</option>
+    </select>
+  </label>
+  <label>Type
+    <select formControlName="type">
+      <option value="MULTIPLE_CHOICE">Multiple choice</option>
+      <option value="CODE_OUTPUT">Code output</option>
+    </select>
+  </label>
+
+  @if (type() === 'MULTIPLE_CHOICE') {
+    <label>Question <textarea formControlName="question"></textarea></label>
+    <label>Code snippet (optional) <textarea formControlName="mcSnippet"></textarea></label>
+    <label>Snippet language (optional) <input formControlName="mcLanguage" placeholder="e.g. python" /></label>
+    @if (form.controls.mcSnippet.value.trim()) {
+      <app-code-preview [code]="form.controls.mcSnippet.value" [language]="form.controls.mcLanguage.value" />
+    }
+
+    <fieldset formArrayName="options">
+      <legend>Options (select the correct one)</legend>
+      @for (option of options.controls; track $index) {
+        <div class="option">
+          <input type="radio" name="correct"
+                 [attr.aria-label]="'Option ' + ($index + 1) + ' is correct'"
+                 [checked]="form.controls.correctIndex.value === $index"
+                 [disabled]="form.disabled"
+                 (change)="form.controls.correctIndex.setValue($index)" />
+          <input [formControlName]="$index" [attr.aria-label]="'Option ' + ($index + 1)" />
+          <button type="button" (click)="removeOption($index)" [disabled]="options.length <= 2">Remove</button>
+        </div>
+      }
+      <button type="button" (click)="addOption()" [disabled]="options.length >= 6">Add option</button>
+    </fieldset>
+  } @else {
+    <label>Language <input formControlName="language" placeholder="e.g. python" /></label>
+    <label>Language version <input formControlName="languageVersion" placeholder="e.g. Python 3.11" /></label>
+    <label>Code snippet <textarea formControlName="snippet"></textarea></label>
+    @if (form.controls.snippet.value.trim()) {
+      <app-code-preview [code]="form.controls.snippet.value" [language]="form.controls.language.value" />
+    }
+    <label>Expected output <textarea formControlName="expectedOutput"></textarea></label>
+  }
+
+  <label>Explanation (shown after answering) <textarea formControlName="explanation"></textarea></label>
+
+  @if (editable()) {
+    <div class="actions">
+      <button type="submit" [disabled]="busy()">{{ isNew() ? 'Create draft' : 'Save changes' }}</button>
+    </div>
+  }
+</form>
+
+@if (!isNew()) {
+  <section>
+    <h3>Workflow</h3>
+    <div class="actions">
+      @switch (status()) {
+        @case ('DRAFT') {
+          <button type="button" (click)="transition('review')" [disabled]="busy()">Mark as reviewed</button>
+          <button type="button" (click)="remove()" [disabled]="busy()">Delete draft</button>
+        }
+        @case ('REVIEWED') {
+          <button type="button" (click)="transition('publish')" [disabled]="busy()">Publish</button>
+          <button type="button" (click)="transition('send-back')" [disabled]="busy()">Send back to draft</button>
+        }
+        @case ('PUBLISHED') {
+          <button type="button" (click)="transition('retire')" [disabled]="busy()">Retire</button>
+        }
+      }
+    </div>
+    <p><small>Reviewing needs a different admin than the author, unless self-review is enabled on the server.</small></p>
+  </section>
+
+  <section>
+    <h3>Try an answer</h3>
+    <p><small>Checks the stored answer without recording anything. Multiple choice takes the option number, starting at 0.</small></p>
+    <div class="actions">
+      <input #answer aria-label="Answer to try" />
+      <button type="button" (click)="check(answer.value)">Check</button>
+      @if (checkResult(); as r) {
+        <span [class]="r.correct ? 'ok' : 'bad'">{{ r.correct ? 'Correct' : 'Wrong' }}: {{ r.explanation }}</span>
+      }
+    </div>
+  </section>
+}

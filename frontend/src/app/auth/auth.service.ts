@@ -21,6 +21,10 @@ export class AuthService {
   /** A refresh token means we can (re)obtain access, so that is what "signed in" means. */
   readonly isLoggedIn = computed(() => this.refreshToken() !== null);
 
+  /** The signed-in player's profile, loaded on demand (see loadProfile). */
+  readonly profile = signal<PlayerProfile | null>(null);
+  readonly isAdmin = computed(() => this.profile()?.role === 'ADMIN');
+
   accessToken(): string | null {
     return this.access();
   }
@@ -82,11 +86,17 @@ export class AuthService {
     return this.http.get<PlayerProfile>('/api/me');
   }
 
+  /** Fetches the profile and remembers it so the UI can show role-specific links. */
+  loadProfile(): Observable<PlayerProfile> {
+    return this.me().pipe(tap((p) => this.profile.set(p)));
+  }
+
   clear(): void {
     localStorage.removeItem(ACCESS_KEY);
     localStorage.removeItem(REFRESH_KEY);
     this.access.set(null);
     this.refreshToken.set(null);
+    this.profile.set(null);
   }
 
   private store(r: AuthResponse): void {
