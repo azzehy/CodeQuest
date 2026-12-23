@@ -46,3 +46,10 @@ Access tokens are 15-minute HS256 JWTs; refresh tokens last 30 days and only the
 - Set `ADMIN_USERNAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` to create the first admin. Then sign in and open **Challenges** in the nav.
 - Workflow: DRAFT -> REVIEWED -> PUBLISHED -> RETIRED. The reviewer must differ from the author; `ALLOW_SELF_REVIEW=true` relaxes this for solo local use only.
 - Admin API (ADMIN role): `GET/POST /api/admin/challenges`, `GET/PUT/DELETE /api/admin/challenges/{id}`, `POST .../{id}/review|send-back|publish|retire|check`.
+
+## Daily game (M3)
+- Every UTC day has one event. An admin can schedule a published challenge for a future day (`POST /api/admin/daily`, `GET /api/admin/daily`); otherwise one is picked automatically, preferring challenges not used before. The event is created at 00:00 UTC, at startup, and on first access, so it always exists.
+- `GET /api/daily` shows today's state. Before starting it reveals only category, difficulty, type and time limit. `POST /api/daily/start` begins the attempt (the server fixes the deadline and repeating the call never resets it). `POST /api/daily/answer` records the single answer.
+- Time limits: 90 s easy, 120 s medium, 180 s hard, plus a 2 s latency allowance (`app.daily.*`). A late or missing answer is recorded as a timeout.
+- One attempt per player per day is enforced by database constraints, so simultaneous requests cannot record two answers.
+- The seed set now holds 100 challenges (47 code output, 53 multiple choice).
