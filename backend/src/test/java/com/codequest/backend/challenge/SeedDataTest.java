@@ -18,9 +18,9 @@ class SeedDataTest {
 			List.of(new MultipleChoiceValidator(mapper), new CodeOutputValidator(mapper)));
 
 	@Test
-	void seedFileHasThirtyValidUniqueChallenges() throws IOException {
+	void seedFileHasOneHundredValidUniqueChallenges() throws IOException {
 		List<ChallengeSeeder.SeedEntry> entries = ChallengeSeeder.readEntries(mapper);
-		assertThat(entries).hasSize(30);
+		assertThat(entries).hasSize(100);
 
 		Set<String> keys = new HashSet<>();
 		Set<String> titles = new HashSet<>();

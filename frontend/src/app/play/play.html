@@ -1,0 +1,79 @@
+<h2>Daily challenge</h2>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+@if (loading()) {
+  <p>Loading...</p>
+} @else if (view(); as v) {
+  @switch (v.state) {
+    @case ('NOT_STARTED') {
+      <section class="card">
+        <p class="date">{{ v.date }}</p>
+        <dl>
+          <dt>Category</dt><dd>{{ v.category }}</dd>
+          <dt>Difficulty</dt><dd>{{ v.difficulty }}</dd>
+          <dt>Type</dt><dd>{{ v.type === 'MULTIPLE_CHOICE' ? 'Multiple choice' : 'What does this print?' }}</dd>
+          <dt>Time limit</dt><dd>{{ v.timeLimitSeconds }} seconds</dd>
+        </dl>
+        <p>You get one attempt. The clock starts as soon as you press Start.</p>
+        <button type="button" (click)="start()" [disabled]="busy()">Start</button>
+      </section>
+    }
+
+    @case ('IN_PROGRESS') {
+      <section class="card">
+        <div class="bar">
+          <strong>{{ v.title }}</strong>
+          <span class="timer" [class.urgent]="urgent()" role="timer" aria-live="off">{{ remaining() }}s</span>
+        </div>
+
+        @if (mc(); as c) {
+          <p class="question">{{ c.question }}</p>
+          @if (c.snippet) {
+            <app-code-preview [code]="c.snippet" [language]="c.language ?? ''" />
+          }
+          <fieldset>
+            <legend class="sr-only">Choose one answer</legend>
+            @for (option of c.options; track $index) {
+              <label class="option">
+                <input type="radio" name="answer" [checked]="selected() === $index" (change)="selected.set($index)" />
+                <span>{{ option }}</span>
+              </label>
+            }
+          </fieldset>
+        }
+
+        @if (code(); as c) {
+          <p class="question">What does this {{ c.languageVersion }} code print?</p>
+          <app-code-preview [code]="c.snippet" [language]="c.language" />
+          <label class="typed">Your answer (the exact output)
+            <textarea [ngModel]="typed()" (ngModelChange)="typed.set($event)" rows="4"></textarea>
+          </label>
+        }
+
+        <button type="button" (click)="submit()" [disabled]="!canSubmit() || busy()">Submit answer</button>
+      </section>
+    }
+
+    @case ('COMPLETED') {
+      @if (v.result; as r) {
+        <section class="card" [class.right]="r.correct" [class.wrong]="!r.correct">
+          <h3>{{ r.timedOut ? "Time's up" : r.correct ? 'Correct!' : 'Not quite' }}</h3>
+          <p><strong>{{ v.title }}</strong></p>
+          @if (!r.timedOut) {
+            <p>Your answer:</p>
+            <pre class="answer">{{ describe(r.submittedAnswer) }}</pre>
+          }
+          @if (!r.correct) {
+            <p>Correct answer:</p>
+            <pre class="answer">{{ describe(r.correctAnswer) }}</pre>
+          }
+          <p class="explanation">{{ r.explanation }}</p>
+          <p>That was today's challenge. Come back tomorrow for a new one.</p>
+        </section>
+      }
+    }
+  }
+}

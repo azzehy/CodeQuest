@@ -136,14 +136,30 @@ public class ChallengeService {
 		return validators.get(challenge.getType()).validate(readContent(challenge), answer);
 	}
 
-	/** What a player may see before answering; used by the daily game from M3. */
+	/** Ids of every currently published challenge, for the daily event picker. */
 	@Transactional(readOnly = true)
-	public JsonNode playerView(UUID id) {
+	public List<UUID> publishedIds() {
+		return challenges.findIdsByStatus(ChallengeStatus.PUBLISHED);
+	}
+
+	@Transactional(readOnly = true)
+	public ChallengeSummary summary(UUID id) {
+		return toSummary(load(id));
+	}
+
+	/**
+	 * What a player may see before answering. Retired challenges stay viewable so a player who already
+	 * started one is not cut off when an admin retires it mid-day; drafts and reviewed ones never are.
+	 */
+	@Transactional(readOnly = true)
+	public PlayerChallenge playerChallenge(UUID id) {
 		Challenge challenge = load(id);
-		if (challenge.getStatus() != ChallengeStatus.PUBLISHED) {
+		if (challenge.getStatus() != ChallengeStatus.PUBLISHED && challenge.getStatus() != ChallengeStatus.RETIRED) {
 			throw new ChallengeNotFoundException();
 		}
-		return validators.get(challenge.getType()).publicView(readContent(challenge));
+		JsonNode view = validators.get(challenge.getType()).publicView(readContent(challenge));
+		return new PlayerChallenge(challenge.getId(), challenge.getTitle(), challenge.getCategory(),
+				challenge.getDifficulty(), challenge.getType(), view);
 	}
 
 	private Challenge load(UUID id) {

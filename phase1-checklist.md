@@ -35,13 +35,13 @@ Order: M0 -> M1 -> M2 -> M3 -> M4 -> M5 -> M6 (about 6-8 weeks part-time)
 **Done when:** an admin can author, review and publish a challenge. Validator unit tests cover whitespace and case edge cases.
 
 ## M3: Daily event and gameplay (about 1 week)
-- [ ] `daily_event` and `daily_event_challenge` tables
-- [ ] Scheduled job publishes next day's event at 00:00 UTC (idempotent; fallback to random published challenge)
-- [ ] `GET /daily` returns the challenge without the answer or any leaking field
-- [ ] `POST /daily/start` creates a `game_session`, records `started_at`; unique constraint: one session per player per event
-- [ ] `POST /daily/answer`: server-side validation, reject after time limit, reject second attempts, write `player_answer`
-- [ ] Angular game screen with countdown timer, result screen, explanation
-- [ ] Seed set grown to 100 by end of this milestone
+- [x] `daily_event` and `daily_event_challenge` tables
+- [x] Scheduled job publishes next day's event at 00:00 UTC (idempotent; fallback to random published challenge)
+- [x] `GET /daily` returns the challenge without the answer or any leaking field
+- [x] `POST /daily/start` creates a `game_session`, records `started_at`; unique constraint: one session per player per event
+- [x] `POST /daily/answer`: server-side validation, reject after time limit, reject second attempts, write `player_answer`
+- [x] Angular game screen with countdown timer, result screen, explanation
+- [x] Seed set grown to 100 by end of this milestone
 
 **Done when:** a player plays the daily challenge once, cannot replay it, and cannot read the answer from the network response. Integration tests cover both.
 
