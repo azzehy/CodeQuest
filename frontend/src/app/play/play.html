@@ -71,6 +71,8 @@
             <pre class="answer">{{ describe(r.correctAnswer) }}</pre>
           }
           <p class="explanation">{{ r.explanation }}</p>
+          <p class="points" data-testid="points">{{ r.points > 0 ? '+' + r.points + ' XP' : 'No XP this time' }}</p>
+          <p><a routerLink="/dashboard">See your progress</a></p>
           <p>That was today's challenge. Come back tomorrow for a new one.</p>
         </section>
       }

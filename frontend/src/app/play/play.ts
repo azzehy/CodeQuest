@@ -1,3 +1,4 @@
+import { RouterLink } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { Component, DestroyRef, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
@@ -6,7 +7,7 @@ import { CodePublic, DailyApi, DailyView, McPublic } from './daily.api';
 
 @Component({
   selector: 'app-play',
-  imports: [FormsModule, CodePreview],
+  imports: [FormsModule, RouterLink, CodePreview],
   templateUrl: './play.html',
   styleUrl: './play.scss',
 })

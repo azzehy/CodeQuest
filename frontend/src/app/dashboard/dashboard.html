@@ -1,0 +1,52 @@
+<h2>Dashboard</h2>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+} @else if (stats(); as s) {
+  <section class="level card">
+    <div class="head">
+      <strong>Level {{ s.level }}</strong>
+      <span>{{ s.xp }} XP total</span>
+    </div>
+    <div
+      class="track"
+      role="progressbar"
+      aria-label="Progress to next level"
+      [attr.aria-valuenow]="levelPercent()"
+      aria-valuemin="0"
+      aria-valuemax="100"
+    >
+      <div class="fill" [style.width.%]="levelPercent()"></div>
+    </div>
+    <small>{{ s.xpIntoLevel }} / {{ s.xpForNextLevel }} XP to level {{ s.level + 1 }}</small>
+  </section>
+
+  <section class="tiles">
+    <div class="tile">
+      <span class="value" data-testid="streak">{{ s.currentStreak }}</span>
+      <span class="label">day streak</span>
+    </div>
+    <div class="tile">
+      <span class="value">{{ s.longestStreak }}</span>
+      <span class="label">best streak</span>
+    </div>
+    <div class="tile">
+      <span class="value">{{ s.played }}</span>
+      <span class="label">played</span>
+    </div>
+    <div class="tile">
+      <span class="value">{{ accuracy() === null ? '–' : accuracy() + '%' }}</span>
+      <span class="label">correct</span>
+    </div>
+  </section>
+
+  @if (s.played === 0) {
+    <p>You have not played yet. <a routerLink="/play">Take today's challenge</a> to earn your first XP.</p>
+  } @else if (s.currentStreak === 0) {
+    <p>Your streak has ended. <a routerLink="/play">Play today</a> to start a new one.</p>
+  } @else {
+    <p>Keep it going: play every UTC day to extend your streak.</p>
+  }
+} @else {
+  <p>Loading...</p>
+}
