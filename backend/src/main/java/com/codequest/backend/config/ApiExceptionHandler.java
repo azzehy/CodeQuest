@@ -6,6 +6,8 @@ import com.codequest.backend.challenge.ChallengeNotFoundException;
 import com.codequest.backend.challenge.ChallengeStateException;
 import com.codequest.backend.challenge.InvalidChallengeContentException;
 import com.codequest.backend.challenge.SelfReviewException;
+import com.codequest.backend.daily.DailyStateException;
+import com.codequest.backend.daily.NoChallengeAvailableException;
 import com.codequest.backend.player.PlayerConflictException;
 import com.codequest.backend.player.PlayerNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -53,5 +55,15 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(SelfReviewException.class)
 	ProblemDetail selfReview(SelfReviewException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.FORBIDDEN, ex.getMessage());
+	}
+
+	@ExceptionHandler(DailyStateException.class)
+	ProblemDetail dailyState(DailyStateException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.CONFLICT, ex.getMessage());
+	}
+
+	@ExceptionHandler(NoChallengeAvailableException.class)
+	ProblemDetail noChallenge(NoChallengeAvailableException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
 	}
 }

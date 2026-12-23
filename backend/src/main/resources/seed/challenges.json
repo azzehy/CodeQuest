@@ -490,5 +490,1125 @@
       "correctIndex": 2,
       "explanation": "const bindings cannot be reassigned, though an object they refer to can still be mutated."
     }
+  },
+  {
+    "key": "py-division-ops",
+    "title": "Python: division operators",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(type(5 / 2).__name__, 5 // 2, 5 % 2, -5 // 2)",
+      "expectedOutput": "float 2 1 -3",
+      "explanation": "/ always gives a float. // floors toward negative infinity, so -5 // 2 is -3, not -2."
+    }
+  },
+  {
+    "key": "py-upper-reverse",
+    "title": "Python: slice then method",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(\"abc\"[::-1].upper())",
+      "expectedOutput": "CBA",
+      "explanation": "The slice reverses the string to 'cba', then upper() capitalises it."
+    }
+  },
+  {
+    "key": "py-dict-get",
+    "title": "Python: dict.get with a default",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "d = {'a': 1}\nprint(d.get('b', 0), len(d))",
+      "expectedOutput": "0 1",
+      "explanation": "get returns the default for a missing key without adding it, so the dict still has one entry."
+    }
+  },
+  {
+    "key": "py-slice-copy",
+    "title": "Python: copying with a slice",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "x = [1, 2, 3]\ny = x[:]\ny.append(4)\nprint(x, y)",
+      "expectedOutput": "[1, 2, 3] [1, 2, 3, 4]",
+      "explanation": "x[:] makes a shallow copy, so changing y does not change x."
+    }
+  },
+  {
+    "key": "py-range-step",
+    "title": "Python: range with a step",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(list(range(2, 10, 3)))",
+      "expectedOutput": "[2, 5, 8]",
+      "explanation": "range(start, stop, step) yields 2, 5, 8 and stops before 10 (the next value, 11, is past the stop)."
+    }
+  },
+  {
+    "key": "py-sort-case",
+    "title": "Python: sorting mixed case",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(sorted([\"b\", \"A\", \"c\"]))",
+      "expectedOutput": "['A', 'b', 'c']",
+      "explanation": "Strings compare by code point and uppercase letters come before lowercase ones, so 'A' sorts first."
+    }
+  },
+  {
+    "key": "py-generator-exhaust",
+    "title": "Python: reusing a generator",
+    "category": "python",
+    "difficulty": "HARD",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "g = (i * i for i in range(4))\nprint(sum(g), sum(g))",
+      "expectedOutput": "14 0",
+      "explanation": "A generator can be consumed only once. The first sum uses it up (0+1+4+9 = 14); the second sees nothing."
+    }
+  },
+  {
+    "key": "py-truthy-strings",
+    "title": "Python: truthiness of values",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(bool(\"False\"), bool(\"\"), bool(0.0))",
+      "expectedOutput": "True False False",
+      "explanation": "Any non-empty string is truthy, even 'False'. An empty string and 0.0 are falsy."
+    }
+  },
+  {
+    "key": "py-tuple-mutable-inside",
+    "title": "Python: a tuple holding a list",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "t = (1, [2])\nt[1].append(3)\nprint(t)",
+      "expectedOutput": "(1, [2, 3])",
+      "explanation": "The tuple itself is immutable, but the list inside it is a separate mutable object."
+    }
+  },
+  {
+    "key": "py-star-unpack",
+    "title": "Python: starred unpacking",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "a, *b = [1, 2, 3, 4]\nprint(a, b)",
+      "expectedOutput": "1 [2, 3, 4]",
+      "explanation": "The starred name collects all remaining items into a list."
+    }
+  },
+  {
+    "key": "py-join-repeat",
+    "title": "Python: repeat and join",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(\"-\".join([\"a\"] * 3))",
+      "expectedOutput": "a-a-a",
+      "explanation": "[\"a\"] * 3 is [\"a\", \"a\", \"a\"], and join puts \"-\" between the items."
+    }
+  },
+  {
+    "key": "py-bankers-rounding",
+    "title": "Python: round half to even",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(round(2.5), round(3.5), round(-0.5))",
+      "expectedOutput": "2 4 0",
+      "explanation": "Python rounds exact halves to the nearest even number, so 2.5 becomes 2 and 3.5 becomes 4. round(-0.5) is 0."
+    }
+  },
+  {
+    "key": "py-set-equal-values",
+    "title": "Python: 1, 1.0 and True in a set",
+    "category": "python",
+    "difficulty": "HARD",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(len({1, 1.0, True}))",
+      "expectedOutput": "1",
+      "explanation": "1 == 1.0 == True and they hash the same, so the set keeps just one of them."
+    }
+  },
+  {
+    "key": "py-fib",
+    "title": "Python: recursive Fibonacci",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "def f(n):\n    return n if n < 2 else f(n - 1) + f(n - 2)\n\nprint(f(10))",
+      "expectedOutput": "55",
+      "explanation": "The sequence runs 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, so f(10) is 55."
+    }
+  },
+  {
+    "key": "py-finally-order",
+    "title": "Python: finally runs before the return value is used",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "def f():\n    try:\n        return \"try\"\n    finally:\n        print(\"finally\")\n\nprint(f())",
+      "expectedOutput": "finally\ntry",
+      "explanation": "The finally block runs while the function is returning, so 'finally' prints before the returned value is printed."
+    }
+  },
+  {
+    "key": "js-map-join",
+    "title": "JavaScript: map and join",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log([1, 2, 3].map(x => x * 2).join(\",\"));",
+      "expectedOutput": "2,4,6",
+      "explanation": "map doubles each element, and join turns the array into a comma-separated string."
+    }
+  },
+  {
+    "key": "js-nan",
+    "title": "JavaScript: comparing NaN",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(NaN === NaN, Number.isNaN(NaN));",
+      "expectedOutput": "false true",
+      "explanation": "NaN is the only value not equal to itself. Use Number.isNaN to test for it."
+    }
+  },
+  {
+    "key": "js-typeof-values",
+    "title": "JavaScript: typeof of different values",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(typeof undefined, typeof [], typeof function () {});",
+      "expectedOutput": "undefined object function",
+      "explanation": "Arrays are objects, so typeof gives 'object'. Functions have their own result, 'function'."
+    }
+  },
+  {
+    "key": "js-default-sort",
+    "title": "JavaScript: default sort order",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log([10, 9, 1].sort().join(','));",
+      "expectedOutput": "1,10,9",
+      "explanation": "sort without a comparator compares items as strings, so '1' < '10' < '9'."
+    }
+  },
+  {
+    "key": "js-block-scope",
+    "title": "JavaScript: let in a block",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "let x = 1;\n{\n  let x = 2;\n}\nconsole.log(x);",
+      "expectedOutput": "1",
+      "explanation": "The inner let creates a new variable limited to the block, so the outer x is untouched."
+    }
+  },
+  {
+    "key": "js-hoisting",
+    "title": "JavaScript: var hoisting",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(a);\nvar a = 5;",
+      "expectedOutput": "undefined",
+      "explanation": "The declaration of var is hoisted but its assignment is not, so a exists but is still undefined."
+    }
+  },
+  {
+    "key": "js-loose-equality",
+    "title": "JavaScript: loose equality",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(0 == \"\", null == undefined, null === undefined);",
+      "expectedOutput": "true true false",
+      "explanation": "== converts types: '' becomes 0 and null equals undefined. === never converts, so null !== undefined."
+    }
+  },
+  {
+    "key": "js-event-loop",
+    "title": "JavaScript: promise versus timer order",
+    "category": "javascript",
+    "difficulty": "HARD",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(\"A\");\nsetTimeout(() => console.log(\"B\"), 0);\nPromise.resolve().then(() => console.log(\"C\"));\nconsole.log(\"D\");",
+      "expectedOutput": "A\nD\nC\nB",
+      "explanation": "Synchronous code runs first (A, D). Promise callbacks are microtasks and run before timer callbacks, so C comes before B."
+    }
+  },
+  {
+    "key": "js-string-arithmetic",
+    "title": "JavaScript: string arithmetic",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(\"5\" * \"2\", \"5\" + 2, \"5\" - 2);",
+      "expectedOutput": "10 52 3",
+      "explanation": "* and - convert to numbers (10 and 3). + with a string concatenates, giving '52'."
+    }
+  },
+  {
+    "key": "js-object-reference",
+    "title": "JavaScript: objects are references",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "const o = { a: 1 };\nconst p = o;\np.a = 2;\nconsole.log(o.a);",
+      "expectedOutput": "2",
+      "explanation": "p and o refer to the same object, so the change is visible through both."
+    }
+  },
+  {
+    "key": "js-spread-string",
+    "title": "JavaScript: spreading a string",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log([...\"abc\"].reverse().join(\"\"));",
+      "expectedOutput": "cba",
+      "explanation": "Spread splits the string into characters, reverse flips the array and join builds a string again."
+    }
+  },
+  {
+    "key": "js-parse",
+    "title": "JavaScript: parseInt and Number",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(parseInt(\"08\"), parseInt(\"0x1f\"), Number(\"12px\"));",
+      "expectedOutput": "8 31 NaN",
+      "explanation": "parseInt reads a leading number (and understands the 0x prefix). Number is strict, so '12px' is NaN."
+    }
+  },
+  {
+    "key": "java-numeric-ops",
+    "title": "Java: integer and floating division",
+    "category": "java",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(10 / 3 + \" \" + 10 % 3 + \" \" + 10 / 3.0);\n    }\n}",
+      "expectedOutput": "3 1 3.3333333333333335",
+      "explanation": "Integer division truncates (3), % gives the remainder (1) and a double operand makes the division floating point."
+    }
+  },
+  {
+    "key": "java-char-arithmetic",
+    "title": "Java: char arithmetic",
+    "category": "java",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        char c = 'a';\n        c++;\n        System.out.println(c);\n        System.out.println('a' + 1);\n    }\n}",
+      "expectedOutput": "b\n98",
+      "explanation": "c++ keeps the type char, giving 'b'. In 'a' + 1 the char is promoted to int (97), so the result is the number 98."
+    }
+  },
+  {
+    "key": "java-string-immutable",
+    "title": "Java: strings are immutable",
+    "category": "java",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        String s = \"a\";\n        s.concat(\"b\");\n        System.out.println(s);\n    }\n}",
+      "expectedOutput": "a",
+      "explanation": "concat returns a new string and leaves s unchanged. The result was thrown away."
+    }
+  },
+  {
+    "key": "java-plus-chain",
+    "title": "Java: addition then concatenation",
+    "category": "java",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(1 + 2 + \"3\" + 4 + 5);\n    }\n}",
+      "expectedOutput": "3345",
+      "explanation": "Evaluation is left to right: 1 + 2 = 3, then '3' turns the rest into string concatenation: 3, 3, 4, 5."
+    }
+  },
+  {
+    "key": "java-integer-cache",
+    "title": "Java: the Integer cache",
+    "category": "java",
+    "difficulty": "HARD",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        Integer a = 127, b = 127, c = 128, d = 128;\n        System.out.println((a == b) + \" \" + (c == d));\n    }\n}",
+      "expectedOutput": "true false",
+      "explanation": "Integer.valueOf caches objects from -128 to 127, so a and b are the same object while c and d are not. Use equals to compare boxed values."
+    }
+  },
+  {
+    "key": "java-stringbuilder",
+    "title": "Java: StringBuilder chaining",
+    "category": "java",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        StringBuilder sb = new StringBuilder(\"abc\");\n        sb.reverse().append(\"d\");\n        System.out.println(sb);\n    }\n}",
+      "expectedOutput": "cbad",
+      "explanation": "StringBuilder is mutable: reverse() changes it to 'cba', then append adds 'd'."
+    }
+  },
+  {
+    "key": "java-array-reference",
+    "title": "Java: arrays are references",
+    "category": "java",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        int[] a = {1, 2, 3};\n        int[] b = a;\n        b[0] = 9;\n        System.out.println(a[0]);\n    }\n}",
+      "expectedOutput": "9",
+      "explanation": "b points at the same array as a, so writing through b is visible through a."
+    }
+  },
+  {
+    "key": "java-short-circuit",
+    "title": "Java: short-circuit evaluation",
+    "category": "java",
+    "difficulty": "HARD",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        int i = 0;\n        if (i++ == 0 || i++ == 5) {\n        }\n        System.out.println(i);\n    }\n}",
+      "expectedOutput": "1",
+      "explanation": "The left side is true, so || skips the right side entirely. i++ ran only once."
+    }
+  },
+  {
+    "key": "git-amend",
+    "title": "Git: changing the last commit",
+    "category": "git",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command lets you change the message or contents of the most recent commit?",
+      "options": [
+        "git reset --hard",
+        "git stash apply",
+        "git commit --amend",
+        "git revert HEAD"
+      ],
+      "correctIndex": 2,
+      "explanation": "git commit --amend replaces the last commit with a new one. Avoid it on commits you have already pushed and shared."
+    }
+  },
+  {
+    "key": "git-rebase",
+    "title": "Git: rebasing",
+    "category": "git",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command replays your branch's commits on top of another branch, rewriting their history?",
+      "options": [
+        "git merge --no-ff",
+        "git fetch",
+        "git tag",
+        "git rebase"
+      ],
+      "correctIndex": 3,
+      "explanation": "Rebase takes your commits, applies them on top of the target branch and creates new commits. Merge keeps the original commits and adds a merge commit."
+    }
+  },
+  {
+    "key": "git-cherry-pick",
+    "title": "Git: cherry-pick",
+    "category": "git",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does git cherry-pick <commit> do?",
+      "options": [
+        "Merges the whole branch containing it",
+        "Shows the commit's diff without changing anything",
+        "Applies the changes of that one commit onto the current branch",
+        "Deletes that commit from history"
+      ],
+      "correctIndex": 2,
+      "explanation": "Cherry-pick copies a single commit's changes as a new commit on your current branch."
+    }
+  },
+  {
+    "key": "git-ignore",
+    "title": "Git: .gitignore",
+    "category": "git",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is a .gitignore file for?",
+      "options": [
+        "Storing the commit history",
+        "Telling Git which files and folders not to track",
+        "Encrypting secret files",
+        "Listing the people who may push"
+      ],
+      "correctIndex": 1,
+      "explanation": "Patterns in .gitignore stop matching untracked files from being added by accident, for example build output and .env files. It does not remove files that are already tracked."
+    }
+  },
+  {
+    "key": "linux-grep",
+    "title": "Linux: searching text",
+    "category": "linux",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command searches inside files for lines matching a pattern?",
+      "options": [
+        "chmod",
+        "tar",
+        "ping",
+        "grep"
+      ],
+      "correctIndex": 3,
+      "explanation": "grep prints lines that match a pattern. To search for file names instead, use find."
+    }
+  },
+  {
+    "key": "linux-chmod-x",
+    "title": "Linux: making a script executable",
+    "category": "linux",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command makes script.sh executable by its owner?",
+      "options": [
+        "exec script.sh --allow",
+        "chmod u+x script.sh",
+        "chown +x script.sh",
+        "mkdir -x script.sh"
+      ],
+      "correctIndex": 1,
+      "explanation": "chmod changes permission bits. u+x adds the execute bit for the user (owner)."
+    }
+  },
+  {
+    "key": "linux-pipe",
+    "title": "Linux: the pipe operator",
+    "category": "linux",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "In the shell, what does the | (pipe) operator do?",
+      "options": [
+        "Runs two commands at the same time and discards their output",
+        "Writes the output of a command to a file",
+        "Runs the second command only if the first fails",
+        "Sends the output of one command to the input of the next"
+      ],
+      "correctIndex": 3,
+      "explanation": "A pipe connects the standard output of the left command to the standard input of the right one, for example ls | wc -l."
+    }
+  },
+  {
+    "key": "linux-kill9",
+    "title": "Linux: kill -9",
+    "category": "linux",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does kill -9 <pid> do?",
+      "options": [
+        "Pauses the process until resumed",
+        "Lowers the priority of the process",
+        "Sends SIGKILL, which ends the process immediately and cannot be caught",
+        "Asks the process to shut down gracefully"
+      ],
+      "correctIndex": 2,
+      "explanation": "Signal 9 is SIGKILL: the kernel ends the process without letting it clean up. Prefer plain kill (SIGTERM) first."
+    }
+  },
+  {
+    "key": "docker-build",
+    "title": "Docker: building an image",
+    "category": "docker",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command builds an image named myapp from the Dockerfile in the current directory?",
+      "options": [
+        "docker image pull myapp .",
+        "docker build -t myapp .",
+        "docker create myapp .",
+        "docker run --build myapp"
+      ],
+      "correctIndex": 1,
+      "explanation": "docker build reads the Dockerfile in the given context (the final dot), and -t tags the image with a name."
+    }
+  },
+  {
+    "key": "docker-volume",
+    "title": "Docker: volumes",
+    "category": "docker",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Why would you mount a Docker volume into a container?",
+      "options": [
+        "To expose a port to the host",
+        "To keep data after the container is removed",
+        "To make the container start faster",
+        "To limit the container's memory"
+      ],
+      "correctIndex": 1,
+      "explanation": "A container's own filesystem is discarded with it. Data in a volume lives on and can be reused by new containers."
+    }
+  },
+  {
+    "key": "k8s-pod",
+    "title": "Kubernetes: the smallest unit",
+    "category": "kubernetes",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the smallest deployable unit in Kubernetes?",
+      "options": [
+        "Namespace",
+        "Deployment",
+        "Pod",
+        "Node"
+      ],
+      "correctIndex": 2,
+      "explanation": "A Pod wraps one or more containers that share networking and storage. Higher-level objects like Deployments create and manage Pods."
+    }
+  },
+  {
+    "key": "k8s-deployment",
+    "title": "Kubernetes: Deployments",
+    "category": "kubernetes",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does a Kubernetes Deployment mainly provide?",
+      "options": [
+        "Declarative updates and a desired number of replica Pods, with rolling updates",
+        "A persistent disk for a Pod",
+        "A DNS name for the whole cluster",
+        "Encryption of container images"
+      ],
+      "correctIndex": 0,
+      "explanation": "A Deployment manages ReplicaSets so you can declare how many Pods you want and roll out new versions gradually."
+    }
+  },
+  {
+    "key": "k8s-service",
+    "title": "Kubernetes: Services",
+    "category": "kubernetes",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Why do Pods usually sit behind a Kubernetes Service?",
+      "options": [
+        "It gives them a stable address and load-balances across them",
+        "It stores the Pods' logs",
+        "It builds the container images",
+        "It scales the cluster's nodes"
+      ],
+      "correctIndex": 0,
+      "explanation": "Pod IPs change when Pods are replaced. A Service provides a stable virtual IP and DNS name that routes to the healthy Pods behind it."
+    }
+  },
+  {
+    "key": "net-dns",
+    "title": "Networking: DNS",
+    "category": "networking",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does DNS do?",
+      "options": [
+        "Blocks unwanted connections",
+        "Translates domain names into IP addresses",
+        "Encrypts web traffic",
+        "Assigns IP addresses to devices on a network"
+      ],
+      "correctIndex": 1,
+      "explanation": "DNS is the internet's phone book: it maps names like example.com to addresses. Assigning addresses is the job of DHCP."
+    }
+  },
+  {
+    "key": "net-tcp-udp",
+    "title": "Networking: TCP versus UDP",
+    "category": "networking",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the key difference between TCP and UDP?",
+      "options": [
+        "TCP cannot carry web traffic",
+        "TCP guarantees ordered, reliable delivery; UDP does not",
+        "TCP is for local networks and UDP for the internet",
+        "UDP encrypts data and TCP does not"
+      ],
+      "correctIndex": 1,
+      "explanation": "TCP sets up a connection and retransmits lost data. UDP just sends datagrams with less overhead, which suits streaming and games."
+    }
+  },
+  {
+    "key": "http-post-idempotent",
+    "title": "HTTP: idempotent methods",
+    "category": "networking",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which of these HTTP methods is NOT idempotent?",
+      "options": [
+        "DELETE",
+        "POST",
+        "GET",
+        "PUT"
+      ],
+      "correctIndex": 1,
+      "explanation": "Repeating a GET, PUT or DELETE leaves the server in the same state. Repeating a POST typically creates another resource."
+    }
+  },
+  {
+    "key": "sql-primary-key",
+    "title": "SQL: primary keys",
+    "category": "databases",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does a PRIMARY KEY constraint guarantee?",
+      "options": [
+        "The column is automatically encrypted",
+        "The table cannot be updated",
+        "The column is stored in alphabetical order",
+        "Each row can be identified by a unique, non-null value"
+      ],
+      "correctIndex": 3,
+      "explanation": "A primary key uniquely identifies each row. It cannot be NULL and cannot repeat."
+    }
+  },
+  {
+    "key": "sql-inner-join",
+    "title": "SQL: inner joins",
+    "category": "databases",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does an INNER JOIN return?",
+      "options": [
+        "All rows from both tables",
+        "Every combination of rows from both tables",
+        "Only the rows that have a match in both tables",
+        "All rows from the left table, matched or not"
+      ],
+      "correctIndex": 2,
+      "explanation": "INNER JOIN keeps rows where the join condition holds on both sides. LEFT JOIN keeps unmatched left rows too."
+    }
+  },
+  {
+    "key": "sql-index",
+    "title": "Databases: indexes",
+    "category": "databases",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the trade-off of adding an index to a table column?",
+      "options": [
+        "Better security, but no sorting",
+        "Faster lookups on that column, but slower writes and more storage",
+        "Faster writes, but slower reads",
+        "Lower storage use, but no foreign keys"
+      ],
+      "correctIndex": 1,
+      "explanation": "An index is an extra structure that must be kept up to date on every insert, update and delete, in exchange for quicker searches."
+    }
+  },
+  {
+    "key": "db-normalization",
+    "title": "Databases: normalization",
+    "category": "databases",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the main goal of database normalization?",
+      "options": [
+        "Storing all data in a single table",
+        "Encrypting sensitive columns",
+        "Reducing redundant data and update anomalies",
+        "Making every query run faster"
+      ],
+      "correctIndex": 2,
+      "explanation": "Normalizing splits data so each fact is stored once, which avoids inconsistencies when it changes. Sometimes it is relaxed on purpose for read speed."
+    }
+  },
+  {
+    "key": "oop-encapsulation",
+    "title": "OOP: encapsulation",
+    "category": "oop",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is encapsulation?",
+      "options": [
+        "Converting one type into another",
+        "Bundling data with the methods that use it and hiding internal details",
+        "Creating a class from another class",
+        "Giving one method many forms"
+      ],
+      "correctIndex": 1,
+      "explanation": "Encapsulation keeps state private and exposes behavior through methods, so the internals can change without breaking callers."
+    }
+  },
+  {
+    "key": "oop-polymorphism",
+    "title": "OOP: polymorphism",
+    "category": "oop",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does polymorphism allow?",
+      "options": [
+        "Having only one instance of a class",
+        "Running code on several threads",
+        "Treating different types through one interface, each responding in its own way",
+        "Hiding a class's fields"
+      ],
+      "correctIndex": 2,
+      "explanation": "A call like shape.area() runs the right code for a circle or a square without the caller knowing which it is."
+    }
+  },
+  {
+    "key": "solid-lsp",
+    "title": "OOP: Liskov Substitution",
+    "category": "oop",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does the Liskov Substitution Principle require?",
+      "options": [
+        "A class should have a single reason to change",
+        "High-level modules should not depend on low-level ones",
+        "Classes should be open for extension but closed for modification",
+        "A subtype must be usable wherever its base type is expected without breaking behavior"
+      ],
+      "correctIndex": 3,
+      "explanation": "If code works with a Base, it must keep working when handed any Derived. A Square that breaks a Rectangle's assumptions violates it."
+    }
+  },
+  {
+    "key": "pattern-factory",
+    "title": "Design patterns: creating objects",
+    "category": "design-patterns",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which pattern lets code create objects without naming the exact class to instantiate?",
+      "options": [
+        "Observer",
+        "Singleton",
+        "Facade",
+        "Factory Method"
+      ],
+      "correctIndex": 3,
+      "explanation": "A factory method returns an object of some shared type and lets subclasses or configuration decide the concrete class."
+    }
+  },
+  {
+    "key": "pattern-strategy",
+    "title": "Design patterns: swappable algorithms",
+    "category": "design-patterns",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which pattern lets you swap one algorithm for another at runtime behind a common interface?",
+      "options": [
+        "Adapter",
+        "Prototype",
+        "Strategy",
+        "Builder"
+      ],
+      "correctIndex": 2,
+      "explanation": "Strategy puts each algorithm in its own class with the same interface, such as different sorting or pricing rules, and injects the one to use."
+    }
+  },
+  {
+    "key": "pattern-decorator",
+    "title": "Design patterns: wrapping objects",
+    "category": "design-patterns",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which pattern adds behavior to an object by wrapping it in another object with the same interface?",
+      "options": [
+        "Bridge",
+        "Flyweight",
+        "Decorator",
+        "Proxy that only controls access"
+      ],
+      "correctIndex": 2,
+      "explanation": "A decorator holds a reference to a component, implements the same interface and adds behavior before or after delegating. Java's BufferedReader wrapping a Reader is an example."
+    }
+  },
+  {
+    "key": "ds-stack",
+    "title": "Data structures: stacks",
+    "category": "algorithms",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which data structure follows last in, first out (LIFO)?",
+      "options": [
+        "Hash map",
+        "Binary heap",
+        "Stack",
+        "Queue"
+      ],
+      "correctIndex": 2,
+      "explanation": "The most recently pushed item is the first one popped, like a stack of plates. Function call stacks work this way."
+    }
+  },
+  {
+    "key": "ds-queue",
+    "title": "Data structures: queues",
+    "category": "algorithms",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which data structure follows first in, first out (FIFO)?",
+      "options": [
+        "Set",
+        "Queue",
+        "Stack",
+        "Tree"
+      ],
+      "correctIndex": 1,
+      "explanation": "Items leave a queue in the order they entered, like people waiting in line."
+    }
+  },
+  {
+    "key": "algo-bfs-queue",
+    "title": "Algorithms: breadth-first search",
+    "category": "algorithms",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which data structure does breadth-first search use to decide the next node to visit?",
+      "options": [
+        "A binary search tree",
+        "A queue",
+        "A stack",
+        "A hash set only"
+      ],
+      "correctIndex": 1,
+      "explanation": "BFS visits nodes level by level, so it keeps the frontier in a FIFO queue. Depth-first search uses a stack (or recursion)."
+    }
+  },
+  {
+    "key": "algo-mergesort",
+    "title": "Algorithms: merge sort",
+    "category": "algorithms",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the worst-case time complexity of merge sort?",
+      "options": [
+        "O(n log n)",
+        "O(n)",
+        "O(n^2)",
+        "O(log n)"
+      ],
+      "correctIndex": 0,
+      "explanation": "Merge sort halves the input about log n times and merges each level in linear time, in every case."
+    }
+  },
+  {
+    "key": "sec-sqli",
+    "title": "Security: SQL injection",
+    "category": "security",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the most effective defence against SQL injection?",
+      "options": [
+        "Limiting the length of every input",
+        "Using parameterized queries (prepared statements)",
+        "Hiding the database port",
+        "Hashing the SQL before running it"
+      ],
+      "correctIndex": 1,
+      "explanation": "With parameters the database treats user input strictly as data, never as part of the SQL command."
+    }
+  },
+  {
+    "key": "sec-xss",
+    "title": "Security: cross-site scripting",
+    "category": "security",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is cross-site scripting (XSS)?",
+      "options": [
+        "Flooding a server with traffic",
+        "Intercepting traffic between two parties",
+        "Injecting malicious scripts into pages that other users then view",
+        "Guessing passwords with a list of common words"
+      ],
+      "correctIndex": 2,
+      "explanation": "In XSS, untrusted input is rendered as HTML or script, so it runs in other users' browsers with the site's privileges. Escaping output prevents it."
+    }
+  },
+  {
+    "key": "sec-password-hash",
+    "title": "Security: storing passwords",
+    "category": "security",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "How should an application store user passwords?",
+      "options": [
+        "As salted hashes made with a slow algorithm such as bcrypt or Argon2",
+        "Encrypted with a key stored next to them",
+        "As plain text in a protected table",
+        "As a fast unsalted hash such as MD5"
+      ],
+      "correctIndex": 0,
+      "explanation": "A slow, salted hash makes stolen databases expensive to crack and hides identical passwords. Fast hashes can be guessed billions of times per second."
+    }
+  },
+  {
+    "key": "devops-ci",
+    "title": "DevOps: continuous integration",
+    "category": "devops",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the main idea of continuous integration?",
+      "options": [
+        "Writing all the tests after the release",
+        "Keeping each developer's code on a separate branch for months",
+        "Merging changes often and automatically building and testing each one",
+        "Deploying to production once a year"
+      ],
+      "correctIndex": 2,
+      "explanation": "CI catches integration problems early by running the build and tests on every change."
+    }
+  },
+  {
+    "key": "devops-blue-green",
+    "title": "DevOps: blue-green deployment",
+    "category": "devops",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is a blue-green deployment?",
+      "options": [
+        "Running two identical environments and switching traffic from the old to the new one",
+        "Releasing to a random 5% of users first",
+        "Deploying only at night",
+        "Rebuilding the database from scratch on each release"
+      ],
+      "correctIndex": 0,
+      "explanation": "The new version is deployed to the idle environment, tested, then traffic is switched over. Rolling back is just switching back."
+    }
   }
 ]

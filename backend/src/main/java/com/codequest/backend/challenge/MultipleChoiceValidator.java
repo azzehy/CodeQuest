@@ -87,12 +87,14 @@ class MultipleChoiceValidator implements ChallengeValidator {
 	@Override
 	public ValidationResult validate(JsonNode content, String submittedAnswer) {
 		String explanation = content.get("explanation").stringValue();
+		int correctIndex = content.get("correctIndex").intValue();
+		String correctAnswer = String.valueOf(correctIndex);
 		try {
 			int chosen = Integer.parseInt(submittedAnswer == null ? "" : submittedAnswer.strip());
-			return new ValidationResult(chosen == content.get("correctIndex").intValue(), explanation);
+			return new ValidationResult(chosen == correctIndex, correctAnswer, explanation);
 		}
 		catch (NumberFormatException ex) {
-			return new ValidationResult(false, explanation);
+			return new ValidationResult(false, correctAnswer, explanation);
 		}
 	}
 }

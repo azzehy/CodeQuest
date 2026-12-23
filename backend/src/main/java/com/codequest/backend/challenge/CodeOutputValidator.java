@@ -55,11 +55,12 @@ class CodeOutputValidator implements ChallengeValidator {
 	@Override
 	public ValidationResult validate(JsonNode content, String submittedAnswer) {
 		String explanation = content.get("explanation").stringValue();
+		String expected = content.get("expectedOutput").stringValue();
 		if (submittedAnswer == null || submittedAnswer.length() > MAX_ANSWER_LENGTH) {
-			return new ValidationResult(false, explanation);
+			return new ValidationResult(false, expected, explanation);
 		}
-		boolean correct = normalize(content.get("expectedOutput").stringValue()).equals(normalize(submittedAnswer));
-		return new ValidationResult(correct, explanation);
+		boolean correct = normalize(expected).equals(normalize(submittedAnswer));
+		return new ValidationResult(correct, expected, explanation);
 	}
 
 	static String normalize(String text) {
