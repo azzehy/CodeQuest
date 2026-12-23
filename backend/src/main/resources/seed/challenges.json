@@ -1,0 +1,494 @@
+[
+  {
+    "key": "py-reverse-slice",
+    "title": "Python: reversing with a slice",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print([1, 2, 3][::-1])",
+      "expectedOutput": "[3, 2, 1]",
+      "explanation": "A step of -1 walks the list backwards, so the slice returns a reversed copy."
+    }
+  },
+  {
+    "key": "py-mutable-default",
+    "title": "Python: mutable default argument",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "def add(x, items=[]):\n    items.append(x)\n    return items\n\nprint(add(1))\nprint(add(2))",
+      "expectedOutput": "[1]\n[1, 2]",
+      "explanation": "The default list is created once when the function is defined, so both calls append to the same list."
+    }
+  },
+  {
+    "key": "py-alias",
+    "title": "Python: two names, one list",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "expectedOutput": "[1, 2, 3, 4]",
+      "explanation": "Assignment copies the reference, not the list. a and b are the same object."
+    }
+  },
+  {
+    "key": "py-late-binding",
+    "title": "Python: lambdas in a loop",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "funcs = [lambda: i for i in range(3)]\nprint([f() for f in funcs])",
+      "expectedOutput": "[2, 2, 2]",
+      "explanation": "The lambdas capture the variable i, not its value at creation. After the loop i is 2, so every call returns 2."
+    }
+  },
+  {
+    "key": "py-float-equality",
+    "title": "Python: floating point equality",
+    "category": "python",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(0.1 + 0.2 == 0.3)",
+      "expectedOutput": "False",
+      "explanation": "0.1 and 0.2 cannot be represented exactly in binary floating point, so the sum is slightly above 0.3."
+    }
+  },
+  {
+    "key": "py-truthiness",
+    "title": "Python: membership and truthiness",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "python",
+      "languageVersion": "Python 3.11",
+      "snippet": "print(\"a\" in \"abc\", [] == False, not [])",
+      "expectedOutput": "True False True",
+      "explanation": "A substring test is True. An empty list is falsy but not equal to False, so == gives False. not [] is True."
+    }
+  },
+  {
+    "key": "js-typeof-null",
+    "title": "JavaScript: typeof null",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(typeof null);",
+      "expectedOutput": "object",
+      "explanation": "A long-standing quirk: typeof null returns 'object'. It was never fixed for compatibility reasons."
+    }
+  },
+  {
+    "key": "js-array-plus-object",
+    "title": "JavaScript: array plus object",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log([] + {});",
+      "expectedOutput": "[object Object]",
+      "explanation": "Both operands are converted to strings: [] becomes '' and {} becomes '[object Object]'."
+    }
+  },
+  {
+    "key": "js-coercion",
+    "title": "JavaScript: string and number coercion",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "console.log(1 + \"2\", 1 - \"2\");",
+      "expectedOutput": "12 -1",
+      "explanation": "+ with a string concatenates, giving '12'. - always converts to numbers, giving -1."
+    }
+  },
+  {
+    "key": "js-var-closure",
+    "title": "JavaScript: var in a loop with setTimeout",
+    "category": "javascript",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "javascript",
+      "languageVersion": "Node.js 20",
+      "snippet": "for (var i = 0; i < 3; i++) {\n  setTimeout(() => console.log(i), 0);\n}",
+      "expectedOutput": "3\n3\n3",
+      "explanation": "var is function-scoped, so all callbacks share one i. They run after the loop, when i is 3."
+    }
+  },
+  {
+    "key": "java-string-identity",
+    "title": "Java: == versus equals on strings",
+    "category": "java",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        String a = \"hi\";\n        String b = new String(\"hi\");\n        System.out.println(a == b);\n        System.out.println(a.equals(b));\n    }\n}",
+      "expectedOutput": "false\ntrue",
+      "explanation": "== compares references and new String creates a separate object. equals compares the characters."
+    }
+  },
+  {
+    "key": "java-int-overflow",
+    "title": "Java: integer overflow",
+    "category": "java",
+    "difficulty": "MEDIUM",
+    "type": "CODE_OUTPUT",
+    "content": {
+      "language": "java",
+      "languageVersion": "Java 21",
+      "snippet": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(Integer.MAX_VALUE + 1);\n    }\n}",
+      "expectedOutput": "-2147483648",
+      "explanation": "int arithmetic wraps around silently. MAX_VALUE + 1 becomes MIN_VALUE."
+    }
+  },
+  {
+    "key": "git-log-oneline",
+    "title": "Git: compact history",
+    "category": "git",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command prints the commit history with one line per commit?",
+      "options": [
+        "git history --short",
+        "git log --oneline",
+        "git show --all",
+        "git commits -1"
+      ],
+      "correctIndex": 1,
+      "explanation": "git log --oneline abbreviates each commit to its short hash and subject line."
+    }
+  },
+  {
+    "key": "git-stash",
+    "title": "Git: stash",
+    "category": "git",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What does git stash do?",
+      "options": [
+        "Deletes all uncommitted changes permanently",
+        "Pushes local commits to the remote",
+        "Temporarily shelves uncommitted changes so the working tree is clean",
+        "Squashes the last two commits"
+      ],
+      "correctIndex": 2,
+      "explanation": "Stash saves your modified tracked files on a stack and restores a clean working tree. git stash pop brings them back."
+    }
+  },
+  {
+    "key": "linux-ls-a",
+    "title": "Linux: hidden files",
+    "category": "linux",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command lists all files in a directory, including hidden ones?",
+      "options": [
+        "ls -l",
+        "ls -r",
+        "ls -h",
+        "ls -a"
+      ],
+      "correctIndex": 3,
+      "explanation": "-a (all) includes entries whose names start with a dot. -l is the long format, -r reverses the order and -h prints human-readable sizes together with -l."
+    }
+  },
+  {
+    "key": "linux-chmod-755",
+    "title": "Linux: chmod 755",
+    "category": "linux",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What permissions does chmod 755 file give?",
+      "options": [
+        "Owner: read, write, execute. Group and others: read and execute",
+        "Everyone: read, write, execute",
+        "Owner: read and write. Group and others: read only",
+        "Owner: read and execute. Group and others: no access"
+      ],
+      "correctIndex": 0,
+      "explanation": "7 = rwx for the owner, 5 = r-x for the group, 5 = r-x for others."
+    }
+  },
+  {
+    "key": "docker-cmd",
+    "title": "Docker: CMD",
+    "category": "docker",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which Dockerfile instruction sets the default command of a container, which arguments to docker run replace?",
+      "options": [
+        "RUN",
+        "COPY",
+        "CMD",
+        "EXPOSE"
+      ],
+      "correctIndex": 2,
+      "explanation": "CMD supplies defaults for the container's main process and is overridden by arguments to docker run. RUN executes at build time, COPY adds files and EXPOSE only documents a port."
+    }
+  },
+  {
+    "key": "docker-ps",
+    "title": "Docker: running containers",
+    "category": "docker",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which command lists the currently running containers?",
+      "options": [
+        "docker ps",
+        "docker images",
+        "docker run --list",
+        "docker stats --all-images"
+      ],
+      "correctIndex": 0,
+      "explanation": "docker ps shows running containers. Add -a to include stopped ones. docker images lists images."
+    }
+  },
+  {
+    "key": "net-https-port",
+    "title": "Networking: HTTPS port",
+    "category": "networking",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which TCP port does HTTPS use by default?",
+      "options": [
+        "80",
+        "22",
+        "8443",
+        "443"
+      ],
+      "correctIndex": 3,
+      "explanation": "HTTPS defaults to 443. HTTP uses 80 and SSH uses 22."
+    }
+  },
+  {
+    "key": "http-401",
+    "title": "HTTP: missing credentials",
+    "category": "networking",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "A request arrives without valid credentials. Which status code is the most appropriate?",
+      "options": [
+        "403 Forbidden",
+        "404 Not Found",
+        "401 Unauthorized",
+        "409 Conflict"
+      ],
+      "correctIndex": 2,
+      "explanation": "401 means the request is not authenticated. 403 is for an authenticated user who lacks permission."
+    }
+  },
+  {
+    "key": "sql-having",
+    "title": "SQL: filtering groups",
+    "category": "databases",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which SQL clause filters groups after GROUP BY has been applied?",
+      "options": [
+        "WHERE",
+        "HAVING",
+        "ORDER BY",
+        "DISTINCT"
+      ],
+      "correctIndex": 1,
+      "explanation": "WHERE filters rows before grouping. HAVING filters the resulting groups, for example by an aggregate such as COUNT(*) > 1."
+    }
+  },
+  {
+    "key": "acid-isolation",
+    "title": "Databases: ACID",
+    "category": "databases",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "In ACID, what does the I stand for?",
+      "options": [
+        "Integrity",
+        "Isolation",
+        "Indexing",
+        "Idempotence"
+      ],
+      "correctIndex": 1,
+      "explanation": "ACID stands for Atomicity, Consistency, Isolation and Durability. Isolation means concurrent transactions do not see each other's partial work."
+    }
+  },
+  {
+    "key": "solid-srp",
+    "title": "OOP: Single Responsibility",
+    "category": "oop",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which SOLID principle says a class should have only one reason to change?",
+      "options": [
+        "Single Responsibility Principle",
+        "Open/Closed Principle",
+        "Liskov Substitution Principle",
+        "Dependency Inversion Principle"
+      ],
+      "correctIndex": 0,
+      "explanation": "The Single Responsibility Principle says a class should do one job, so changes to one concern do not ripple into others."
+    }
+  },
+  {
+    "key": "pattern-observer",
+    "title": "Design patterns: notifying dependents",
+    "category": "design-patterns",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which design pattern lets an object notify many dependents automatically when its state changes?",
+      "options": [
+        "Singleton",
+        "Adapter",
+        "Decorator",
+        "Observer"
+      ],
+      "correctIndex": 3,
+      "explanation": "In Observer, subjects keep a list of observers and notify them of changes. Event listeners are a common example."
+    }
+  },
+  {
+    "key": "algo-binary-search",
+    "title": "Algorithms: binary search",
+    "category": "algorithms",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the time complexity of binary search on a sorted array of n elements?",
+      "options": [
+        "O(n)",
+        "O(log n)",
+        "O(n log n)",
+        "O(1)"
+      ],
+      "correctIndex": 1,
+      "explanation": "Each step halves the search range, so at most about log2(n) comparisons are needed."
+    }
+  },
+  {
+    "key": "ds-hash-lookup",
+    "title": "Data structures: hash table lookup",
+    "category": "algorithms",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "What is the average-case time complexity of looking up a key in a well-designed hash table?",
+      "options": [
+        "O(log n)",
+        "O(n)",
+        "O(1)",
+        "O(n log n)"
+      ],
+      "correctIndex": 2,
+      "explanation": "A good hash function spreads keys evenly, so lookups take constant time on average. With many collisions the worst case degrades to O(n)."
+    }
+  },
+  {
+    "key": "algo-quicksort-worst",
+    "title": "Algorithms: quicksort worst case",
+    "category": "algorithms",
+    "difficulty": "HARD",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Quicksort that always picks the first element as pivot runs on an already sorted array. What is its time complexity?",
+      "options": [
+        "O(n)",
+        "O(n log n)",
+        "O(log n)",
+        "O(n^2)"
+      ],
+      "correctIndex": 3,
+      "explanation": "On sorted input the first element is the smallest, so every partition peels off one element and the recursion depth is n. That gives O(n^2). Random or median-of-three pivots avoid this."
+    }
+  },
+  {
+    "key": "java-final-class",
+    "title": "Java: preventing inheritance",
+    "category": "java",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which Java keyword, applied to a class, prevents it from being subclassed?",
+      "options": [
+        "static",
+        "abstract",
+        "sealed",
+        "final"
+      ],
+      "correctIndex": 3,
+      "explanation": "A final class cannot be extended. String is an example. sealed restricts subclassing to a permitted list instead."
+    }
+  },
+  {
+    "key": "py-is-vs-eq",
+    "title": "Python: identity versus equality",
+    "category": "python",
+    "difficulty": "MEDIUM",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which Python operator checks whether two names refer to the same object?",
+      "options": [
+        "==",
+        "is",
+        "in",
+        "equals"
+      ],
+      "correctIndex": 1,
+      "explanation": "is compares object identity. == compares values through __eq__."
+    }
+  },
+  {
+    "key": "js-const",
+    "title": "JavaScript: const",
+    "category": "javascript",
+    "difficulty": "EASY",
+    "type": "MULTIPLE_CHOICE",
+    "content": {
+      "question": "Which keyword declares a block-scoped variable that cannot be reassigned?",
+      "options": [
+        "var",
+        "let",
+        "const",
+        "static"
+      ],
+      "correctIndex": 2,
+      "explanation": "const bindings cannot be reassigned, though an object they refer to can still be mutated."
+    }
+  }
+]

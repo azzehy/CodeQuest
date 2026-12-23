@@ -48,6 +48,21 @@ public class PlayerService {
 	}
 
 	/**
+	 * Makes sure an admin account exists (used for first-run setup). An existing player with the same
+	 * username is promoted; its password is left unchanged.
+	 */
+	@Transactional
+	public void ensureAdmin(String username, String email, String rawPassword) {
+		Optional<Player> existing = players.findByUsernameIgnoreCase(username.trim());
+		if (existing.isPresent()) {
+			existing.get().promoteToAdmin();
+			return;
+		}
+		PlayerProfile created = register(username, email, rawPassword);
+		players.findById(created.id()).orElseThrow().promoteToAdmin();
+	}
+
+	/**
 	 * Checks credentials. Returns empty for an unknown login or a wrong password so callers
 	 * cannot tell the two apart. A dummy hash comparison keeps timing similar in both cases.
 	 */
