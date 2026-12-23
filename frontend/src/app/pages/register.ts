@@ -49,7 +49,7 @@ export class Register {
     this.busy.set(true);
     this.error.set(null);
     this.auth.register(this.form.getRawValue()).subscribe({
-      next: () => void this.router.navigate(['/profile']),
+      next: () => void this.router.navigate(['/play']),
       error: (e: HttpErrorResponse) => {
         this.busy.set(false);
         this.error.set(

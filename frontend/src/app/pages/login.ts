@@ -44,7 +44,7 @@ export class Login {
     this.error.set(null);
     const { login, password } = this.form.getRawValue();
     this.auth.login(login, password).subscribe({
-      next: () => void this.router.navigate(['/profile']),
+      next: () => void this.router.navigate(['/play']),
       error: (e: HttpErrorResponse) => {
         this.busy.set(false);
         this.error.set(e.status === 401 ? 'Wrong username/email or password.' : 'Something went wrong. Try again.');

@@ -5,6 +5,7 @@
       @if (auth.isAdmin()) {
         <a routerLink="/admin/challenges">Challenges</a>
       }
+      <a routerLink="/play">Play</a>
       <a routerLink="/profile">Profile</a>
       <button type="button" (click)="logout()">Sign out</button>
     } @else {

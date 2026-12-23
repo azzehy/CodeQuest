@@ -11,7 +11,7 @@ export const authGuard: CanActivateFn = () => {
 /** Keeps signed-in users away from the login and register pages. */
 export const guestGuard: CanActivateFn = () => {
   const auth = inject(AuthService);
-  return auth.isLoggedIn() ? inject(Router).createUrlTree(['/profile']) : true;
+  return auth.isLoggedIn() ? inject(Router).createUrlTree(['/play']) : true;
 };
 
 /** Admin pages: requires a signed-in ADMIN. The server enforces this too; this only avoids dead-end screens. */

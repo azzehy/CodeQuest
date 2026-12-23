@@ -27,10 +27,10 @@ describe('guards', () => {
     expect(run(authGuard)).toBe(true);
   });
 
-  it('guestGuard sends signed-in users to /profile', () => {
+  it('guestGuard sends signed-in users to /play', () => {
     localStorage.setItem('cq.refresh', 'r');
     const result = run(guestGuard);
-    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/profile');
+    expect(TestBed.inject(Router).serializeUrl(result as UrlTree)).toBe('/play');
   });
 });
 
