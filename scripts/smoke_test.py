@@ -51,9 +51,12 @@ def check(name, condition, detail=""):
 
 
 def wait_for_backend():
+    # /api/ping answers as soon as Tomcat is up, before the startup runners (seed data, today's event, the admin
+    # account) have finished. Readiness only turns UP after they are done, so wait for that.
     for _ in range(60):
         try:
-            if request("GET", "/api/ping")[0] == 200:
+            if (request("GET", "/actuator/health/readiness", base=BACKEND)[0] == 200
+                    and request("GET", "/api/ping")[0] == 200):
                 return
         except (urllib.error.URLError, ConnectionError, TimeoutError):
             pass
