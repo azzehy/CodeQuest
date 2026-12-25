@@ -20,6 +20,7 @@ import com.codequest.backend.challenge.ValidationResult;
 import com.codequest.backend.player.AttemptResult;
 import com.codequest.backend.player.PlayerService;
 import com.codequest.backend.scoring.ScoringService;
+import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,9 +33,11 @@ public class DailyService {
 	private final DailyProperties props;
 	private final Clock clock;
 	private final PlayerService players;
+	private final MeterRegistry meters;
 
 	DailyService(DailyRepository repo, ChallengeService challenges, DailyProperties props, Clock clock,
-			PlayerService players) {
+			PlayerService players, MeterRegistry meters) {
+		this.meters = meters;
 		this.repo = repo;
 		this.challenges = challenges;
 		this.props = props;
@@ -96,6 +99,8 @@ public class DailyService {
 			throw new DailyStateException("You have already answered today's challenge");
 		}
 		players.recordAttempt(playerId, new AttemptResult(event.date(), points, correct, !timedOut));
+		meters.counter("codequest.daily.answers", "outcome", timedOut ? "timeout" : correct ? "correct" : "wrong")
+				.increment();
 		return view(playerId, event);
 	}
 
@@ -184,6 +189,7 @@ public class DailyService {
 			// The clock ran out with no answer: record that, so the attempt is over and cannot be retried.
 			if (repo.insertAnswer(s.id(), null, false, true, 0, now)) {
 				players.recordAttempt(playerId, new AttemptResult(event.date(), 0, false, false));
+				meters.counter("codequest.daily.answers", "outcome", "timeout").increment();
 			}
 			answer = repo.findAnswer(s.id());
 		}

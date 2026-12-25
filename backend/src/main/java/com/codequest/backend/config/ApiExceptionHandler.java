@@ -8,6 +8,7 @@ import com.codequest.backend.challenge.InvalidChallengeContentException;
 import com.codequest.backend.challenge.SelfReviewException;
 import com.codequest.backend.daily.DailyStateException;
 import com.codequest.backend.daily.NoChallengeAvailableException;
+import com.codequest.backend.leaderboard.InvalidLeaderboardQueryException;
 import com.codequest.backend.player.PlayerConflictException;
 import com.codequest.backend.player.PlayerNotFoundException;
 import org.springframework.http.HttpStatus;
@@ -65,5 +66,10 @@ class ApiExceptionHandler extends ResponseEntityExceptionHandler {
 	@ExceptionHandler(NoChallengeAvailableException.class)
 	ProblemDetail noChallenge(NoChallengeAvailableException ex) {
 		return ProblemDetail.forStatusAndDetail(HttpStatus.SERVICE_UNAVAILABLE, ex.getMessage());
+	}
+
+	@ExceptionHandler(InvalidLeaderboardQueryException.class)
+	ProblemDetail badLeaderboardQuery(InvalidLeaderboardQueryException ex) {
+		return ProblemDetail.forStatusAndDetail(HttpStatus.BAD_REQUEST, ex.getMessage());
 	}
 }
