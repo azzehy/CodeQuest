@@ -47,7 +47,13 @@ export class Login {
       next: () => void this.router.navigate(['/play']),
       error: (e: HttpErrorResponse) => {
         this.busy.set(false);
-        this.error.set(e.status === 401 ? 'Wrong username/email or password.' : 'Something went wrong. Try again.');
+        this.error.set(
+          e.status === 401
+            ? 'Wrong username/email or password.'
+            : e.status === 429
+              ? 'Too many attempts. Please wait a minute and try again.'
+              : 'Something went wrong. Try again.',
+        );
       },
     });
   }

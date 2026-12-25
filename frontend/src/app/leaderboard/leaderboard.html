@@ -1,0 +1,56 @@
+<h2>Leaderboard</h2>
+
+<div class="tabs" role="group" aria-label="Leaderboard period">
+  <button type="button" [class.active]="scope() === 'daily'" [attr.aria-pressed]="scope() === 'daily'" (click)="choose('daily')">Today</button>
+  <button type="button" [class.active]="scope() === 'all-time'" [attr.aria-pressed]="scope() === 'all-time'" (click)="choose('all-time')">All time</button>
+</div>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }} <button type="button" (click)="load()">Retry</button></p>
+} @else if (data(); as d) {
+  @if (d.me; as me) {
+    <p class="me" data-testid="me">You are <strong>#{{ me.rank }}</strong> with {{ me.score }} {{ d.scope === 'daily' ? 'points today' : 'XP' }}.</p>
+  } @else {
+    <p class="me" data-testid="me">
+      {{ d.scope === 'daily' ? "You have no score today yet. Answer today's challenge correctly to get on the board." : 'You are not ranked yet. Earn some XP to get on the board.' }}
+    </p>
+  }
+
+  @if (d.entries.length === 0) {
+    <p>{{ d.scope === 'daily' ? 'Nobody has scored today yet. Be the first!' : 'Nobody is ranked yet.' }}</p>
+  } @else {
+    <table [class.loading]="loading()">
+      <caption class="sr-only">{{ d.scope === 'daily' ? 'Today' : 'All-time' }} leaderboard</caption>
+      <thead>
+        <tr>
+          <th scope="col">Rank</th>
+          <th scope="col">Player</th>
+          @if (d.scope === 'all-time') {
+            <th scope="col">Level</th>
+          }
+          <th scope="col">{{ d.scope === 'daily' ? 'Points' : 'XP' }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (e of d.entries; track e.username) {
+          <tr [class.you]="e.you">
+            <td>{{ e.rank }}</td>
+            <td>{{ e.username }}@if (e.you) { <span class="badge">you</span> }</td>
+            @if (d.scope === 'all-time') {
+              <td>{{ e.level }}</td>
+            }
+            <td>{{ e.score }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+    <nav class="pager" aria-label="Pages">
+      <button type="button" (click)="go(-1)" [disabled]="page() === 0 || loading()">Previous</button>
+      <span>Page {{ page() + 1 }} of {{ pageCount() }}</span>
+      <button type="button" (click)="go(1)" [disabled]="page() + 1 >= pageCount() || loading()">Next</button>
+    </nav>
+  }
+} @else {
+  <p>Loading...</p>
+}

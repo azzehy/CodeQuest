@@ -55,7 +55,9 @@ export class Register {
         this.error.set(
           e.status === 409
             ? (e.error?.detail ?? 'That username or email is already registered.')
-            : 'Could not register. Check your details and try again.',
+            : e.status === 429
+              ? 'Too many attempts. Please wait a minute and try again.'
+              : 'Could not register. Check your details and try again.',
         );
       },
     });

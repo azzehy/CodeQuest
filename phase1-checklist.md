@@ -54,18 +54,18 @@ Order: M0 -> M1 -> M2 -> M3 -> M4 -> M5 -> M6 (about 6-8 weeks part-time)
 **Done when:** table-driven tests cover streak edge cases around midnight UTC, and the client can never supply a score.
 
 ## M5: Leaderboard (about 3-4 days)
-- [ ] Daily and all-time leaderboard queries on Postgres with indexes
-- [ ] `GET /leaderboard?scope=daily|all-time` with pagination and the player's own rank
-- [ ] Angular leaderboard page
-- [ ] No Redis yet; add only if queries are measurably slow
+- [x] Daily and all-time leaderboard queries on Postgres with indexes
+- [x] `GET /leaderboard?scope=daily|all-time` with pagination and the player's own rank
+- [x] Angular leaderboard page
+- [x] No Redis yet; add only if queries are measurably slow
 
 **Done when:** the leaderboard is correct after concurrent submissions, tested on a seeded dataset.
 
 ## M6: Hardening and release (about 1 week)
-- [ ] Rate limiting on auth and answer endpoints
-- [ ] CORS, security headers, input validation
-- [ ] Structured logging and basic metrics endpoint
-- [ ] CI job: build images and run end-to-end smoke test (register, play, check leaderboard)
+- [x] Rate limiting on auth and answer endpoints
+- [x] CORS, security headers, input validation
+- [x] Structured logging and basic metrics endpoint
+- [x] CI job: build images and run end-to-end smoke test (register, play, check leaderboard)
 - [ ] Deploy to a single VPS or cloud container service
 - [ ] README: setup, architecture, module boundaries
 - [ ] Invite 5-10 friends and collect feedback

@@ -70,3 +70,42 @@ Everything is computed on the server from its own clock; the answer request carr
 - The pure rules live in `scoring/ScoringService` and are covered by table-driven tests. The Angular app has a
   `/dashboard` page with level, XP bar, streaks and accuracy.
 
+## Leaderboard (M5)
+
+`GET /api/leaderboard?scope=daily|all-time&page=0&size=20` (auth required, `size` 1-100, default scope `daily`).
+
+- **Daily:** today's UTC event, ranked by points. **All-time:** ranked by total XP. Only players with a score above 0
+  are listed. Equal scores share a rank (1, 1, 3); ties are listed earliest finisher first (daily) or by player id.
+- The response has the page, the `total`, and `me` (your own rank and score, even when you are not on the page; `null`
+  if you are not ranked). Rows carry only username, score, level (all-time) and a `you` flag, never email.
+- **Performance:** no cache. Pages are index range scans on two partial indexes (`V6`), and a page costs one extra
+  count for the first row's rank. On 50,000 players a page ran in under 0.5 ms and a rank count in 3-6 ms. Add a cache
+  only if that stops being true.
+- The Angular `/leaderboard` page has Today / All time tabs, paging and highlights your row.
+
+## Hardening and operations (M6)
+
+- **Rate limits** (in memory, per process, token bucket; `app.rate-limit.*`): login, register and refresh are limited to
+  10 per minute per client IP; daily start and answer to 30 per minute per player. Over the limit the API answers
+  `429` with `Retry-After`. The client IP comes from `X-Real-IP`, which the bundled nginx overwrites on every request;
+  this is only enabled in `docker-compose.yml` (`TRUST_PROXY_HEADER`). **If you publish the backend port directly,
+  remove that setting or clients can spoof their address.** With several backend instances each enforces its own limit.
+- **Headers:** API responses carry `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: no-referrer`,
+  `Permissions-Policy` and a CSP of `default-src 'none'`. nginx adds a strict CSP and the same headers for the web app
+  (no inline scripts; the Angular build has critical-CSS inlining off for that reason). Set `Strict-Transport-Security`
+  on whatever terminates TLS in front of this.
+- **CORS:** off unless `CORS_ALLOWED_ORIGINS` lists an origin. The bundled UI is same-origin through nginx.
+- **Input limits:** bodies over 64 KiB get `413`; bean validation on every request body; error bodies never include
+  stack traces or exception messages.
+- **Logs:** `docker-compose.yml` turns on one-JSON-line-per-event logs (ECS format). Every request has an id, shown in
+  all its log lines and returned as `X-Request-Id`. Only method, path, status and duration are logged, never bodies,
+  query strings or tokens.
+- **Metrics:** `/actuator/prometheus` and `/actuator/metrics` on the backend port, **admin token only** (nginx does not
+  proxy `/actuator`). Business counters: `codequest_daily_answers_total{outcome}` and
+  `codequest_rate_limit_rejected_total{rule}`. `/actuator/health` stays public.
+- **Smoke test:** `python scripts/smoke_test.py [app_url] [backend_url]` registers a player, plays the daily game with
+  the right answer (read via the admin API), checks stats, both leaderboards, headers, metrics access and throttling.
+  CI runs it against the full docker compose stack. Use a throwaway stack: it leaves one `smoke_...` player behind.
+- **Before a real deployment:** change `JWT_SECRET` and the admin password, set `ALLOW_SELF_REVIEW=false`, disable
+  Swagger (`springdoc.api-docs.enabled=false`, `springdoc.swagger-ui.enabled=false`), and put TLS in front.
+
