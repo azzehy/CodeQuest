@@ -3,16 +3,16 @@
   <nav>
     @if (auth.isLoggedIn()) {
       @if (auth.isAdmin()) {
-        <a routerLink="/admin/challenges">Challenges</a>
+        <a routerLink="/admin/challenges" routerLinkActive="active">Challenges</a>
       }
-      <a routerLink="/play">Play</a>
-      <a routerLink="/leaderboard">Leaderboard</a>
-      <a routerLink="/dashboard">Dashboard</a>
-      <a routerLink="/profile">Profile</a>
+      <a routerLink="/play" routerLinkActive="active">Play</a>
+      <a routerLink="/leaderboard" routerLinkActive="active">Leaderboard</a>
+      <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+      <a routerLink="/profile" routerLinkActive="active">Profile</a>
       <button type="button" (click)="logout()">Sign out</button>
     } @else {
-      <a routerLink="/login">Sign in</a>
-      <a routerLink="/register">Register</a>
+      <a routerLink="/login" routerLinkActive="active">Sign in</a>
+      <a routerLink="/register" routerLinkActive="active">Register</a>
     }
   </nav>
 </header>

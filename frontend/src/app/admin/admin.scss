@@ -1,47 +1,22 @@
-.head, .pager, .filters, .actions {
-  display: flex;
-  gap: 1rem;
-  align-items: center;
-  flex-wrap: wrap;
-}
-
+.head, .pager, .filters, .actions { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
 .head { justify-content: space-between; }
-.pager { margin-top: 1rem; }
-.filters { margin-bottom: 1rem; }
-.actions { margin: 1rem 0; }
+.head h2 { margin: 0; }
+.pager { margin-top: 1.25rem; color: var(--muted); font-family: var(--mono); font-size: 0.85rem; }
+.filters { margin: 1.25rem 0; align-items: end; }
+.filters label { min-width: 9rem; }
+.actions { margin: 1.25rem 0; }
 
-.button {
-  padding: 0.4rem 0.8rem;
-  border: 1px solid #333;
-  border-radius: 4px;
-  text-decoration: none;
-  color: inherit;
-}
+table { background: var(--panel); border: 2px solid var(--line); }
 
-table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; padding: 0.4rem 0.5rem; border-bottom: 1px solid #eee; }
+.badge.published { background: #12351f; border-color: var(--good); color: var(--good); }
+.badge.reviewed { background: #3a3112; border-color: var(--accent); color: var(--accent); }
+.badge.retired { color: var(--muted); }
 
-.badge {
-  padding: 0.1rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.8rem;
-  background: #eee;
-}
-.badge.published { background: #d4f4dd; }
-.badge.reviewed { background: #fff3c4; }
-.badge.retired { background: #ddd; color: #666; }
-
-label { display: grid; gap: 0.25rem; }
-input, select, textarea { padding: 0.4rem; font: inherit; }
-textarea { min-height: 5rem; font-family: ui-monospace, monospace; }
-
-.error { color: #b00020; margin: 0.5rem 0; }
-.ok { color: #1b6e2f; }
-.bad { color: #b00020; }
+.error { margin: 0.75rem 0; }
 .error ul { margin: 0.25rem 0; }
 
-.form { display: grid; gap: 1rem; max-width: 40rem; }
-fieldset { display: grid; gap: 0.5rem; }
-.option { display: flex; gap: 0.5rem; align-items: center; }
+.form { display: grid; gap: 1.1rem; max-width: 40rem; margin-top: 1.25rem; }
+fieldset { display: grid; gap: 0.6rem; }
+.option { display: flex; gap: 0.6rem; align-items: center; }
 .option input:not([type='radio']) { flex: 1; }
 section { margin-top: 2rem; }
