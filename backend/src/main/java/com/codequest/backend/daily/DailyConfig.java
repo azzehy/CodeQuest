@@ -11,6 +11,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.Order;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.scheduling.annotation.Scheduled;
 
@@ -42,6 +43,7 @@ class DailyConfig {
 
 	/** Covers the case where the app was down at midnight. */
 	@Bean
+	@Order(20)
 	@ConditionalOnProperty(name = "app.daily.startup-publish", havingValue = "true", matchIfMissing = true)
 	ApplicationRunner publishOnStartup(DailyService daily, Clock clock) {
 		return (ApplicationArguments args) -> publish(daily, LocalDate.now(clock));

@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.ApplicationArguments;
 import org.springframework.boot.ApplicationRunner;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.core.annotation.Order;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -18,7 +19,9 @@ import tools.jackson.databind.json.JsonMapper;
 /**
  * Loads the verified starter challenges from {@code seed/challenges.json}. Each entry has a stable
  * {@code key}, so restarts never create duplicates and a changed file only adds new entries.
+ * Runs before the daily publisher (order 20), which needs a published challenge on a fresh database.
  */
+@Order(10)
 @Component
 @ConditionalOnProperty(name = "app.seed.enabled", havingValue = "true", matchIfMissing = true)
 class ChallengeSeeder implements ApplicationRunner {
