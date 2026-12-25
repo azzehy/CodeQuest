@@ -18,7 +18,7 @@
           <dt>Time limit</dt><dd>{{ v.timeLimitSeconds }} seconds</dd>
         </dl>
         <p>You get one attempt. The clock starts as soon as you press Start.</p>
-        <button type="button" (click)="start()" [disabled]="busy()">Start</button>
+        <button type="button" class="primary" (click)="start()" [disabled]="busy()">Start</button>
       </section>
     }
 
@@ -53,7 +53,7 @@
           </label>
         }
 
-        <button type="button" (click)="submit()" [disabled]="!canSubmit() || busy()">Submit answer</button>
+        <button type="button" class="primary" (click)="submit()" [disabled]="!canSubmit() || busy()">Submit answer</button>
       </section>
     }
 

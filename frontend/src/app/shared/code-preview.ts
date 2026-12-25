@@ -21,7 +21,7 @@ const ALIASES: Record<string, string> = { js: 'javascript', ts: 'typescript', sh
   selector: 'app-code-preview',
   template: `<pre><code class="hljs" [innerHTML]="html()"></code></pre>`,
   styles: `
-    pre { margin: 0; overflow-x: auto; border: 1px solid #ddd; border-radius: 4px; }
+    pre { margin: 0; overflow-x: auto; border: 2px solid var(--line); background: #0d1117; }
     code { display: block; padding: 0.75rem; font-size: 0.9rem; }
   `,
 })
