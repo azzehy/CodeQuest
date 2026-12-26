@@ -20,3 +20,11 @@ fieldset { display: grid; gap: 0.6rem; }
 .option { display: flex; gap: 0.6rem; align-items: center; }
 .option input:not([type='radio']) { flex: 1; }
 section { margin-top: 2rem; }
+
+.count { font-family: var(--mono); color: var(--muted); }
+.search { display: flex; gap: 1rem; align-items: end; margin: 1.25rem 0; }
+.search .grow { flex: 1; }
+.table-wrap { overflow-x: auto; }
+.table-wrap.loading { opacity: 0.5; }
+.badge.admin { margin-left: 0.5rem; background: #3a3112; border-color: var(--accent); color: var(--accent); }
+.table-wrap td:last-child { white-space: nowrap; }

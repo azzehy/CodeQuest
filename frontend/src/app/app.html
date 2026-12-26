@@ -4,6 +4,7 @@
     @if (auth.isLoggedIn()) {
       @if (auth.isAdmin()) {
         <a routerLink="/admin/challenges" routerLinkActive="active">Challenges</a>
+        <a routerLink="/admin/players" routerLinkActive="active">Players</a>
       }
       <a routerLink="/play" routerLinkActive="active">Play</a>
       <a routerLink="/leaderboard" routerLinkActive="active">Leaderboard</a>
