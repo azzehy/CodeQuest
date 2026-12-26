@@ -1,0 +1,5 @@
+# Copy to terraform.tfvars (which git ignores) and fill in.
+subscription_id = ""             # az account show --query id -o tsv
+dns_label       = "codequest-yourname"   # must be unique in the region
+# location      = "westeurope"
+# ssh_allowed_cidrs = ["203.0.113.7/32"]   # only if you deploy by hand and never from GitHub Actions
