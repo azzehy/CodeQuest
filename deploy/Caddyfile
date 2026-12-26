@@ -1,0 +1,24 @@
+# Caddy gets and renews the HTTPS certificate for $DOMAIN automatically (ports 80 and 443 must be reachable).
+{$DOMAIN} {
+	encode zstd gzip
+
+	# Browsers will refuse plain HTTP for this host for six months after the first visit.
+	header Strict-Transport-Security "max-age=15552000"
+
+	# Only the API goes to the backend. /actuator, Swagger and everything else never leave the server:
+	# they fall through to the frontend, which answers with the app shell.
+	handle /api/* {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy backend:8080 {
+			# Overwrite whatever the client sent: the rate limiter trusts this header.
+			header_up X-Real-IP {remote_host}
+			header_up X-Request-Id {http.request.uuid}
+		}
+	}
+
+	handle {
+		reverse_proxy frontend:80
+	}
+}
