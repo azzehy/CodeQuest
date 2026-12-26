@@ -1,0 +1,54 @@
+<div class="head">
+  <h2>Players</h2>
+  <span class="count" data-testid="total">{{ total() }} {{ total() === 1 ? 'player' : 'players' }}</span>
+</div>
+
+<form class="search" (submit)="$event.preventDefault(); search(box.value)">
+  <label class="grow">Search by username or email
+    <input #box type="search" maxlength="100" placeholder="e.g. aya" />
+  </label>
+  <button type="submit" class="primary">Search</button>
+</form>
+
+@if (error()) {
+  <p class="error" role="alert">{{ error() }}</p>
+}
+
+<div class="table-wrap" [class.loading]="loading()">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col">Player</th>
+        <th scope="col">Email</th>
+        <th scope="col">Level</th>
+        <th scope="col">XP</th>
+        <th scope="col">Played</th>
+        <th scope="col">Streak</th>
+        <th scope="col">Joined</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (p of items(); track p.id) {
+        <tr>
+          <td>{{ p.username }}@if (p.role === 'ADMIN') { <span class="badge admin">admin</span> }</td>
+          <td>{{ p.email }}</td>
+          <td>{{ p.level }}</td>
+          <td>{{ p.xp }}</td>
+          <td>{{ p.played }}</td>
+          <td>{{ p.currentStreak }}</td>
+          <td>{{ p.createdAt | date: 'mediumDate' }}</td>
+        </tr>
+      } @empty {
+        @if (!loading()) {
+          <tr><td colspan="7">{{ query() ? 'No players match that search.' : 'Nobody has registered yet.' }}</td></tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>
+
+<div class="pager">
+  <button type="button" (click)="go(page() - 1)" [disabled]="page() === 0">Previous</button>
+  <span>Page {{ page() + 1 }} of {{ pages() }}</span>
+  <button type="button" (click)="go(page() + 1)" [disabled]="page() + 1 >= pages()">Next</button>
+</div>
