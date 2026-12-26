@@ -2,3 +2,10 @@
 *.log
 .idea/
 .vscode/
+
+# Terraform
+infra/terraform/.terraform/
+*.tfstate
+*.tfstate.*
+infra/terraform/terraform.tfvars
+infra/terraform/crash.log

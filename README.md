@@ -109,3 +109,9 @@ Everything is computed on the server from its own clock; the answer request carr
 - **Before a real deployment:** change `JWT_SECRET` and the admin password, set `ALLOW_SELF_REVIEW=false`, disable
   Swagger (`springdoc.api-docs.enabled=false`, `springdoc.swagger-ui.enabled=false`), and put TLS in front.
 
+
+## Deployment
+
+`docker-compose.prod.yml` runs the whole stack on one server behind Caddy, which handles HTTPS. Step by step for an
+Azure VM (student plan, no domain needed): [docs/deploy-azure.md](docs/deploy-azure.md). Production settings live in
+`.env.prod.example`; `scripts/backup.sh` makes nightly database dumps.
