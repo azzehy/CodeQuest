@@ -66,8 +66,8 @@ Order: M0 -> M1 -> M2 -> M3 -> M4 -> M5 -> M6 (about 6-8 weeks part-time)
 - [x] CORS, security headers, input validation
 - [x] Structured logging and basic metrics endpoint
 - [x] CI job: build images and run end-to-end smoke test (register, play, check leaderboard)
-- [ ] Deploy to a single VPS or cloud container service
-- [ ] README: setup, architecture, module boundaries
+- [x] Deploy to a single VPS or cloud container service (Azure VM via Terraform, Caddy HTTPS, deploy workflow)
+- [x] README: setup, architecture, module boundaries
 - [ ] Invite 5-10 friends and collect feedback
 
 **Done when:** a stranger can sign up, play the daily challenge and appear on the leaderboard in production.
