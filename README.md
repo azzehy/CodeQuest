@@ -4,7 +4,7 @@ A daily programming-challenge game. Every day (UTC) there is one question, such 
 "what does this code print?". You get one timed attempt, earn points for being right and fast, build a streak, level
 up, and compete on a daily and an all-time leaderboard.
 
-The working title is CodeQuest. The concept is in [idea.md](idea.md) and the plan in
+Inspired by existing daily quiz games, designed and built from scratch. The build plan is in
 [phase1-checklist.md](phase1-checklist.md).
 
 ## Contents
@@ -21,6 +21,7 @@ The working title is CodeQuest. The concept is in [idea.md](idea.md) and the pla
 - [Security and operations](#security-and-operations)
 - [Deployment](#deployment)
 - [Repository layout](#repository-layout)
+- [License](#license)
 
 ## Features
 - Register and sign in (short-lived access tokens, rotating refresh tokens).
@@ -293,3 +294,8 @@ docker-compose.prod.yml  Production stack
 
 To regenerate the seed challenges run `python scripts/build_seed.py`. The expected output of every code-output
 challenge is produced by really running the snippet (needs Python, Node.js and a JDK).
+
+## License
+
+[MIT](LICENSE). The icons in `docs/architecture/icons` have their own terms: see
+[NOTICE.md](docs/architecture/icons/NOTICE.md).
