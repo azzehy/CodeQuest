@@ -7,7 +7,15 @@ up, and compete on a daily and an all-time leaderboard.
 Inspired by existing daily quiz games, designed and built from scratch. The build plan is in
 [phase1-checklist.md](phase1-checklist.md).
 
+## Demo video
+
+The project in 2 min 47 (captions, no sound): the tests in GitHub Actions, the Azure network, firewall and server created
+by Terraform, the containers on the server, a real game, then the deployment workflow.
+
+https://github.com/user-attachments/assets/8f1463c2-9105-4541-9be4-45678b13c2d4
+
 ## Contents
+- [Demo video](#demo-video)
 - [Features](#features)
 - [Tech stack](#tech-stack)
 - [Quick start](#quick-start)
